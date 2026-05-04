@@ -1,0 +1,50 @@
+# Desarrollo integral: backend con COBOL, frontend con proxy al API.
+# Los bind mounts propagan tus cambios locales; Nest y Vite recargan solos.
+#
+# Uso:
+#   docker compose up --build
+#
+# Variables útiles:
+#   API_PROXY_TARGET — lo lee vite.config.ts para proxy /api → API en red Compose (servicio «api»).
+services:
+  api:
+    build:
+      context: .
+      dockerfile: docker/Dockerfile.api
+    ports:
+      - '3000:3000'
+    environment:
+      BANK_CORE_ROOT: /workspace
+      PORT: '3000'
+      NODE_ENV: development
+      BETTER_AUTH_URL: 'http://localhost:3000'
+      FRONTEND_ORIGINS: 'http://localhost:5173,http://127.0.0.1:5173'
+    volumes:
+      # Código: cambios en caliente
+      - ./backend-nest:/workspace/backend-nest
+      - ./mainframe:/workspace/mainframe
+      - ./scripts:/workspace/scripts
+      - ./docker:/workspace/docker:ro
+      - ./data:/workspace/data
+      # node_modules del contenedor (no pisar con el host vacío)
+      - api_node_modules:/workspace/backend-nest/node_modules
+    command: ['/bin/bash', '/workspace/docker/entrypoint-api.sh']
+
+  web:
+    image: node:22-bookworm-slim
+    ports:
+      - '5173:5173'
+    environment:
+      # Vite (servidor de desarrollo) en el contenedor «web» debe hablar con «api» por DNS interno.
+      API_PROXY_TARGET: http://api:3000
+    volumes:
+      - ./frontend:/workspace/frontend
+      - web_node_modules:/workspace/frontend/node_modules
+      - ./docker:/workspace/docker:ro
+    depends_on:
+      - api
+    command: ['/bin/bash', '/workspace/docker/entrypoint-web.sh']
+
+volumes:
+  api_node_modules:
+  web_node_modules:

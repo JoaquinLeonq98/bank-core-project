@@ -1,0 +1,18 @@
+# Base de datos SQLite local (generada en runtime)
+*.sqlite
+*.sqlite-shm
+*.sqlite-wal
+
+# Dependencias y builds locales
+node_modules/
+dist/
+coverage/
+
+# Entorno local / secretos
+.env
+.env.*
+!.env.example
+
+# Logs y cache
+*.log
+.DS_Store
