@@ -8,21 +8,31 @@ Plataforma de referencia para un **core bancario híbrido**: un backend NestJS r
 - `frontend/` — SPA React + Vite + Tailwind para probar el flujo desde el navegador.
 - `mainframe/` — `TRANS.DAT`, `CUENTAS.DAT`, `REPORTE.DAT`, `BANKBATCH.cbl`, `TRANJOB.jcl`.
 - `data/` — base operacional local `bank-core.sqlite` (bitácora; ignorada en git salvo `.gitkeep`).
-- `scripts/` — `run-job.sh` simula el JOB batch.
+- `scripts/` — `run-job.sh` simula el JOB batch; `dev-local.sh` arranca API + Vite en local.
 - `docker/` — Dockerfile API + entrypoints usados por Compose.
 - `docs/` — flujo (`docs/FLUJO.md`), COBOL/JCL (`docs/COBOL_Y_JCL.md`), persistencia (`docs/PERSISTENCIA.md`).
 
 ## Inicio rápido
 
-**Terminal 1 — backend**
+**Recomendado — una sola terminal (API + Vite)**
+
+Desde la raíz del repo: instala dependencias de ambos proyectos una vez (`npm run install:all`) y después:
 
 ```bash
-cd backend-nest && npm install && npm run start:dev
+npm run install:all && npm run dev
 ```
 
-**Terminal 2 — frontend**
+(No hace falta `npm install` en la raíz: el `package.json` del repo solo define scripts; las dependencias están en `backend-nest/` y `frontend/`.)
+
+Arranca NestJS en el puerto **3000** y Vite en **5173**. Si sólo ejecutas `npm run dev` dentro de `frontend/`, las peticiones a `/api/*` fallan con `ECONNREFUSED` porque **no hay nada escuchando en `:3000`**.
+
+**Dos terminales (equivalente)**
 
 ```bash
+# Terminal 1
+cd backend-nest && npm install && npm run start:dev
+
+# Terminal 2
 cd frontend && npm install && npm run dev
 ```
 
