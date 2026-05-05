@@ -61,3 +61,14 @@ export interface BatchCsvResponse {
   total: number
   resultados: BatchRowResult[]
 }
+
+export interface CierreResponse {
+  fecha: string
+  archivoRelativo: string
+  movimientosDelPeriodo: number
+  porResultado: Record<string, number>
+  volumenAprobado: number
+  operacionesRechazadas: number
+  saldoTotalMaestro: number
+  generadoEn: string
+}

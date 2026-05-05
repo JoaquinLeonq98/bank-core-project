@@ -13,7 +13,7 @@ Este documento resume cómo circula la información entre NestJS y el lote COBOL
    - ejecución del binario con directorio de trabajo `mainframe/`, de modo que los `ASSIGN TO "TRANS.DAT"` resuelvan igual que en un entorno batch real.
 5. **Procesamiento legacy**: `BANKBATCH` lee `CUENTAS.DAT`, valida existencia y fondos (en débitos), aplica la regla contable y reescribe `CUENTAS.DAT` solo si la operación es válida.
 6. **Resultado**: se genera `REPORTE.DAT` (`cuenta|status|saldo_final`). NestJS lee ese archivo y traduce `status` y saldo a una respuesta JSON con `status`, `saldoActualizado` y `mensaje` legible.
-7. **Bitácora operacional**: NestJS persiste cada intento en la tabla `transferencias` con marca de tiempo, datos solicitados y resultado (`OK`, errores COBOL o códigos como `BATCH_EXEC_ERROR`). El COBOL **no** toca la base de datos; separa el ledger legacy (`.DAT`) de la trazabilidad del canal HTTP. Detalle en [PERSISTENCIA.md](PERSISTENCIA.md).
+7. **Bitácora operacional**: NestJS persiste cada intento en la tabla `transferencias` con marca de tiempo, datos solicitados y resultado (`OK`, errores COBOL o códigos como `BATCH_EXEC_ERROR`). Además hace **append** de la misma operación en `mainframe/HISTORIAL.DAT` (histórico en PS, acumulativo). El COBOL **no** toca la base de datos; separa el ledger legacy (`.DAT`) de la trazabilidad del canal HTTP. Detalle en [PERSISTENCIA.md](PERSISTENCIA.md).
 
 ```mermaid
 sequenceDiagram
@@ -32,9 +32,15 @@ sequenceDiagram
     B->>F: escribe CUENTAS / REPORTE
     J-->>N: RC 0
     N->>F: lee REPORTE.DAT
-    N->>N: INSERT bitácora operacional
+    N->>N: INSERT bitácora + append HISTORIAL.DAT
     N-->>C: JSON resultado
 ```
+
+## Corte / cierre diario
+
+- **`POST /cierre`** (body opcional `{ "fecha": "YYYY-MM-DD" }`, por defecto el día **UTC** actual) genera `mainframe/CIERRE_YYYYMMDD.DAT`: resumen de movimientos de bitácora en ese día, totales por `resultadoBatch`, suma de saldos del maestro al instante y listado detallado. Útil para conciliación y archivo operativo tipo corte de fin de día (el rango horario es **UTC**; ajústalo en operación real si tu banco usa otra zona).
+- **`GET /cierre/archivo?fecha=YYYY-MM-DD`** descarga ese dataset si ya fue generado.
+- En la UI, la sección **“Corte / cierre diario”** (panel de exportación) enlaza ambas acciones.
 
 ## Interfaz web (`frontend/`)
 

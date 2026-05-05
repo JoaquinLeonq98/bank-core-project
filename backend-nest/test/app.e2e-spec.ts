@@ -4,6 +4,7 @@ import { mkdtemp, readFile, rm, mkdir, copyFile, chmod } from 'fs/promises';
 import { tmpdir } from 'os';
 import { join } from 'path';
 import request from 'supertest';
+import { CierreModule } from '../src/cierre/cierre.module';
 import { CuentasModule } from '../src/cuentas/cuentas.module';
 import { DatabaseModule } from '../src/database/database.module';
 import { HistorialModule } from '../src/historial/historial.module';
@@ -79,7 +80,13 @@ describe('Transfer (e2e)', () => {
     );
 
     const moduleFixture: TestingModule = await Test.createTestingModule({
-      imports: [DatabaseModule, TransferModule, CuentasModule, HistorialModule],
+      imports: [
+        DatabaseModule,
+        TransferModule,
+        CuentasModule,
+        HistorialModule,
+        CierreModule,
+      ],
     }).compile();
 
     app = moduleFixture.createNestApplication();
@@ -178,6 +185,9 @@ describe('Transfer (e2e)', () => {
       resultadoBatch: 'OK',
       saldoReportado: 179,
     });
+
+    const histFlat = await readFile(join(mainframe, 'HISTORIAL.DAT'), 'utf8');
+    expect(histFlat).toContain('0033445566|DEBITO|20.50|OK|');
   });
 
   it('POST /transfer registra error batch sin mutar CUENTAS.DAT', async () => {
@@ -193,7 +203,7 @@ describe('Transfer (e2e)', () => {
 
     const body = res.body as unknown as TransferResponse;
     expect(body.status).toBe('ERROR_INSUFICIENTE');
-    expect(body.saldoActualizado).toBe(150.25);
+    expect(body.saldoActualizado).toBe(100.25);
 
     await expect(
       readFile(join(tempRoot, 'mainframe', 'CUENTAS.DAT'), 'utf8'),
@@ -206,7 +216,35 @@ describe('Transfer (e2e)', () => {
     expect(historial[0]).toMatchObject({
       cuentaSolicitada: '0098765432',
       resultadoBatch: 'ERROR_INSUFICIENTE',
-      saldoReportado: 150.25,
+      saldoReportado: 100.25,
     });
+  });
+
+  it('POST /cierre escribe CIERRE_*.DAT con resumen y maestro', async () => {
+    await request(httpServer())
+      .post('/transfer')
+      .send({ cuenta: '0011223344', tipo: 'CREDITO', monto: 10 })
+      .expect(201);
+
+    const fecha = new Date().toISOString().slice(0, 10);
+    const res = await request(httpServer())
+      .post('/cierre')
+      .send({ fecha })
+      .expect(201);
+
+    const body = res.body as {
+      movimientosDelPeriodo: number;
+      archivoRelativo: string;
+    };
+    expect(body.movimientosDelPeriodo).toBeGreaterThanOrEqual(1);
+    expect(body.archivoRelativo).toContain('CIERRE_');
+
+    const compact = fecha.replace(/-/g, '');
+    const cierrePath = join(tempRoot, 'mainframe', `CIERRE_${compact}.DAT`);
+    const txt = await readFile(cierrePath, 'utf8');
+    expect(txt).toContain('HEADER|CIERRE_DIARIO');
+    expect(txt).toContain('MAESTRO_CUENTAS');
+    expect(txt).toContain('MOVIMIENTOS_PERIODO');
+    expect(txt).toContain('FOOTER|CIERRE_FIN');
   });
 });

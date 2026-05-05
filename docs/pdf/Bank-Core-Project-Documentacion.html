@@ -1,0 +1,1413 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml" lang="es" xml:lang="es">
+<head>
+  <meta charset="utf-8" />
+  <meta name="generator" content="pandoc" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes" />
+  <meta name="author" content="Documentación del repositorio (demo portafolio)" />
+  <title>Bank Core Project — Documentación</title>
+  <style>
+code{white-space: pre-wrap;}
+span.smallcaps{font-variant: small-caps;}
+div.columns{display: flex; gap: min(4vw, 1.5em);}
+div.column{flex: auto; overflow-x: auto;}
+div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
+
+ul.task-list[class]{list-style: none;}
+ul.task-list li input[type="checkbox"] {
+font-size: inherit;
+width: 0.8em;
+margin: 0 0.8em 0.2em -1.6em;
+vertical-align: middle;
+}
+.display.math{display: block; text-align: center; margin: 0.5rem auto;}
+
+html { -webkit-text-size-adjust: 100%; }
+pre > code.sourceCode { white-space: pre; position: relative; }
+pre > code.sourceCode > span { display: inline-block; line-height: 1.25; }
+pre > code.sourceCode > span:empty { height: 1.2em; }
+.sourceCode { overflow: visible; }
+code.sourceCode > span { color: inherit; text-decoration: inherit; }
+div.sourceCode { margin: 1em 0; }
+pre.sourceCode { margin: 0; }
+@media screen {
+div.sourceCode { overflow: auto; }
+}
+@media print {
+pre > code.sourceCode { white-space: pre-wrap; }
+pre > code.sourceCode > span { text-indent: -5em; padding-left: 5em; }
+}
+pre.numberSource code
+{ counter-reset: source-line 0; }
+pre.numberSource code > span
+{ position: relative; left: -4em; counter-increment: source-line; }
+pre.numberSource code > span > a:first-child::before
+{ content: counter(source-line);
+position: relative; left: -1em; text-align: right; vertical-align: baseline;
+border: none; display: inline-block;
+-webkit-touch-callout: none; -webkit-user-select: none;
+-khtml-user-select: none; -moz-user-select: none;
+-ms-user-select: none; user-select: none;
+padding: 0 4px; width: 4em;
+color: #aaaaaa;
+}
+pre.numberSource { margin-left: 3em; border-left: 1px solid #aaaaaa; padding-left: 4px; }
+div.sourceCode
+{ }
+@media screen {
+pre > code.sourceCode > span > a:first-child::before { text-decoration: underline; }
+}
+code span.al { color: #ff0000; font-weight: bold; } 
+code span.an { color: #60a0b0; font-weight: bold; font-style: italic; } 
+code span.at { color: #7d9029; } 
+code span.bn { color: #40a070; } 
+code span.bu { color: #008000; } 
+code span.cf { color: #007020; font-weight: bold; } 
+code span.ch { color: #4070a0; } 
+code span.cn { color: #880000; } 
+code span.co { color: #60a0b0; font-style: italic; } 
+code span.cv { color: #60a0b0; font-weight: bold; font-style: italic; } 
+code span.do { color: #ba2121; font-style: italic; } 
+code span.dt { color: #902000; } 
+code span.dv { color: #40a070; } 
+code span.er { color: #ff0000; font-weight: bold; } 
+code span.ex { } 
+code span.fl { color: #40a070; } 
+code span.fu { color: #06287e; } 
+code span.im { color: #008000; font-weight: bold; } 
+code span.in { color: #60a0b0; font-weight: bold; font-style: italic; } 
+code span.kw { color: #007020; font-weight: bold; } 
+code span.op { color: #666666; } 
+code span.ot { color: #007020; } 
+code span.pp { color: #bc7a00; } 
+code span.sc { color: #4070a0; } 
+code span.ss { color: #bb6688; } 
+code span.st { color: #4070a0; } 
+code span.va { color: #19177c; } 
+code span.vs { color: #4070a0; } 
+code span.wa { color: #60a0b0; font-weight: bold; font-style: italic; } 
+</style>
+  <style type="text/css">
+body {
+font-family: 'DejaVu Serif', 'Liberation Serif', Georgia, 'Times New Roman', serif;
+font-size: 11pt;
+line-height: 1.45;
+color: #1a1a1a;
+max-width: 52rem;
+margin: 0 auto;
+padding: 2rem 1.5rem;
+}
+header {
+margin-bottom: 2rem;
+padding-bottom: 1rem;
+border-bottom: 1px solid #ccc;
+}
+#TOC {
+padding: 1rem;
+background: #f8f9fa;
+border-radius: 6px;
+margin-bottom: 2rem;
+}
+#TOC ul {
+padding-left: 1.2rem;
+}
+h1 {
+font-size: 1.75rem;
+margin-top: 2rem;
+border-bottom: 1px solid #ddd;
+padding-bottom: 0.25rem;
+}
+h2 {
+font-size: 1.35rem;
+margin-top: 1.5rem;
+}
+h3 {
+font-size: 1.15rem;
+}
+table {
+border-collapse: collapse;
+width: 100%;
+margin: 1rem 0;
+font-size: 10pt;
+}
+th,
+td {
+border: 1px solid #ccc;
+padding: 6px 8px;
+text-align: left;
+}
+pre {
+background: #f4f4f4;
+padding: 10px;
+overflow-x: auto;
+border-radius: 4px;
+font-size: 9pt;
+}
+code {
+font-family: 'DejaVu Sans Mono', Consolas, monospace;
+font-size: 0.92em;
+}
+blockquote {
+margin-left: 0;
+padding-left: 1rem;
+border-left: 4px solid #ccc;
+color: #444;
+}
+a {
+color: #0b7285;
+}
+.page-break {
+page-break-after: always;
+height: 0;
+margin: 0;
+padding: 0;
+}
+@media print {
+body {
+max-width: none;
+padding: 0;
+}
+a {
+color: inherit;
+text-decoration: none;
+}
+}
+</style>
+</head>
+<body>
+<header id="title-block-header">
+<h1 class="title">Bank Core Project — Documentación</h1>
+<p class="subtitle">Visión, arquitectura, despliegue y batch COBOL</p>
+<p class="author">Documentación del repositorio (demo portafolio)</p>
+</header>
+<nav id="TOC" role="doc-toc">
+<ul>
+<li><a href="#índice-de-documentación-bank-core-project" id="toc-índice-de-documentación-bank-core-project"><span class="toc-section-number">1</span> Índice de documentación — Bank Core
+Project</a>
+<ul>
+<li><a href="#empieza-aquí" id="toc-empieza-aquí"><span class="toc-section-number">1.1</span> Empieza aquí</a></li>
+<li><a href="#profundizar-en-el-batch-y-los-datos" id="toc-profundizar-en-el-batch-y-los-datos"><span class="toc-section-number">1.2</span> Profundizar en el batch y los
+datos</a></li>
+<li><a href="#versión-unificada-html-pdf" id="toc-versión-unificada-html-pdf"><span class="toc-section-number">1.3</span> Versión unificada (HTML +
+PDF)</a></li>
+<li><a href="#readme-raíz" id="toc-readme-raíz"><span class="toc-section-number">1.4</span> README raíz</a></li>
+</ul></li>
+<li><a href="#visión-del-software-y-arquitectura" id="toc-visión-del-software-y-arquitectura"><span class="toc-section-number">2</span> Visión del software y
+arquitectura</a>
+<ul>
+<li><a href="#enfoque-no-técnico" id="toc-enfoque-no-técnico"><span class="toc-section-number">2.1</span> 1. Enfoque no técnico</a>
+<ul>
+<li><a href="#qué-es" id="toc-qué-es"><span class="toc-section-number">2.1.1</span> ¿Qué es?</a></li>
+<li><a href="#para-qué-sirve" id="toc-para-qué-sirve"><span class="toc-section-number">2.1.2</span> ¿Para qué sirve?</a></li>
+<li><a href="#qué-puede-hacer-un-usuario-típico" id="toc-qué-puede-hacer-un-usuario-típico"><span class="toc-section-number">2.1.3</span> ¿Qué puede hacer un usuario
+típico?</a></li>
+<li><a href="#limitaciones-importantes-honestidad-técnica" id="toc-limitaciones-importantes-honestidad-técnica"><span class="toc-section-number">2.1.4</span> Limitaciones importantes
+(honestidad técnica)</a></li>
+</ul></li>
+<li><a href="#enfoque-técnico" id="toc-enfoque-técnico"><span class="toc-section-number">2.2</span> 2. Enfoque técnico</a>
+<ul>
+<li><a href="#stack-y-repositorio" id="toc-stack-y-repositorio"><span class="toc-section-number">2.2.1</span> 2.1 Stack y repositorio</a></li>
+<li><a href="#flujo-principal-post-transfer" id="toc-flujo-principal-post-transfer"><span class="toc-section-number">2.2.2</span> 2.2 Flujo principal
+(<code>POST /transfer</code>)</a></li>
+<li><a href="#módulos-nestjs-mapa-mental" id="toc-módulos-nestjs-mapa-mental"><span class="toc-section-number">2.2.3</span> 2.3 Módulos NestJS (mapa
+mental)</a></li>
+<li><a href="#frontend" id="toc-frontend"><span class="toc-section-number">2.2.4</span> 2.4 Frontend</a></li>
+<li><a href="#datos-y-separación-de-concerns" id="toc-datos-y-separación-de-concerns"><span class="toc-section-number">2.2.5</span> 2.5 Datos y separación de
+concerns</a></li>
+<li><a href="#seguridad-estado-demo-vs-producción" id="toc-seguridad-estado-demo-vs-producción"><span class="toc-section-number">2.2.6</span> 2.6 Seguridad (estado demo vs
+producción)</a></li>
+</ul></li>
+<li><a href="#lecturas-relacionadas" id="toc-lecturas-relacionadas"><span class="toc-section-number">2.3</span> 3. Lecturas relacionadas</a></li>
+</ul></li>
+<li><a href="#guía-para-desarrolladores-entorno-local-y-despliegue" id="toc-guía-para-desarrolladores-entorno-local-y-despliegue"><span class="toc-section-number">3</span> Guía para desarrolladores: entorno
+local y despliegue</a>
+<ul>
+<li><a href="#prerrequisitos" id="toc-prerrequisitos"><span class="toc-section-number">3.1</span> 1. Prerrequisitos</a>
+<ul>
+<li><a href="#local-fuera-de-docker" id="toc-local-fuera-de-docker"><span class="toc-section-number">3.1.1</span> 1.1 Local (fuera de
+Docker)</a></li>
+<li><a href="#solo-docker" id="toc-solo-docker"><span class="toc-section-number">3.1.2</span> 1.2 Solo Docker</a></li>
+</ul></li>
+<li><a href="#obtener-el-código-e-instalar-dependencias" id="toc-obtener-el-código-e-instalar-dependencias"><span class="toc-section-number">3.2</span> 2. Obtener el código e instalar
+dependencias</a></li>
+<li><a href="#primera-configuración-obligatoria-antes-de-usar-auth" id="toc-primera-configuración-obligatoria-antes-de-usar-auth"><span class="toc-section-number">3.3</span> 3. Primera configuración
+(obligatoria antes de usar auth)</a></li>
+<li><a href="#ejecutar-en-local-sin-docker" id="toc-ejecutar-en-local-sin-docker"><span class="toc-section-number">3.4</span> 4. Ejecutar en local (sin
+Docker)</a>
+<ul>
+<li><a href="#una-terminal-recomendado" id="toc-una-terminal-recomendado"><span class="toc-section-number">3.4.1</span> 4.1 Una terminal
+(recomendado)</a></li>
+<li><a href="#dos-terminales" id="toc-dos-terminales"><span class="toc-section-number">3.4.2</span> 4.2 Dos terminales</a></li>
+<li><a href="#urls" id="toc-urls"><span class="toc-section-number">3.4.3</span> 4.3 URLs</a></li>
+<li><a href="#variables-de-entorno-útiles-backend" id="toc-variables-de-entorno-útiles-backend"><span class="toc-section-number">3.4.4</span> 4.4 Variables de entorno útiles
+(backend)</a></li>
+<li><a href="#frontend-en-desarrollo" id="toc-frontend-en-desarrollo"><span class="toc-section-number">3.4.5</span> 4.5 Frontend en
+desarrollo</a></li>
+</ul></li>
+<li><a href="#docker-compose-desarrollo-con-hot-reload" id="toc-docker-compose-desarrollo-con-hot-reload"><span class="toc-section-number">3.5</span> 5. Docker Compose (desarrollo con
+hot reload)</a></li>
+<li><a href="#build-de-producción-orientación" id="toc-build-de-producción-orientación"><span class="toc-section-number">3.6</span> 6. Build de producción
+(orientación)</a>
+<ul>
+<li><a href="#backend" id="toc-backend"><span class="toc-section-number">3.6.1</span> 6.1 Backend</a></li>
+<li><a href="#frontend-1" id="toc-frontend-1"><span class="toc-section-number">3.6.2</span> 6.2 Frontend</a></li>
+<li><a href="#reverse-proxy" id="toc-reverse-proxy"><span class="toc-section-number">3.6.3</span> 6.3 Reverse proxy</a></li>
+</ul></li>
+<li><a href="#checklist-rápido-antes-de-compartir-el-entorno" id="toc-checklist-rápido-antes-de-compartir-el-entorno"><span class="toc-section-number">3.7</span> 7. Checklist rápido antes de
+compartir el entorno</a></li>
+<li><a href="#manual-unificado-html-pdf" id="toc-manual-unificado-html-pdf"><span class="toc-section-number">3.8</span> 8. Manual unificado (HTML /
+PDF)</a></li>
+<li><a href="#documentación-adicional-en-el-repo" id="toc-documentación-adicional-en-el-repo"><span class="toc-section-number">3.9</span> 9. Documentación adicional en el
+repo</a></li>
+<li><a href="#problemas-frecuentes" id="toc-problemas-frecuentes"><span class="toc-section-number">3.10</span> 10. Problemas frecuentes</a></li>
+</ul></li>
+<li><a href="#flujo-del-core-bancario-híbrido" id="toc-flujo-del-core-bancario-híbrido"><span class="toc-section-number">4</span> Flujo del «core bancario»
+híbrido</a>
+<ul>
+<li><a href="#flujo-de-información" id="toc-flujo-de-información"><span class="toc-section-number">4.1</span> Flujo de información</a></li>
+<li><a href="#corte-cierre-diario" id="toc-corte-cierre-diario"><span class="toc-section-number">4.2</span> Corte / cierre diario</a></li>
+<li><a href="#interfaz-web-frontend" id="toc-interfaz-web-frontend"><span class="toc-section-number">4.3</span> Interfaz web
+(<code>frontend/</code>)</a></li>
+<li><a href="#docker-compose-desarrollo-con-recarga" id="toc-docker-compose-desarrollo-con-recarga"><span class="toc-section-number">4.4</span> Docker Compose (desarrollo con
+recarga)</a></li>
+<li><a href="#cómo-se-simula-el-mainframe" id="toc-cómo-se-simula-el-mainframe"><span class="toc-section-number">4.5</span> Cómo se simula el
+mainframe</a></li>
+<li><a href="#cómo-validar-que-funciona" id="toc-cómo-validar-que-funciona"><span class="toc-section-number">4.6</span> Cómo validar que funciona</a>
+<ul>
+<li><a href="#prerrequisitos-1" id="toc-prerrequisitos-1"><span class="toc-section-number">4.6.1</span> Prerrequisitos</a></li>
+<li><a href="#arranque-del-backend" id="toc-arranque-del-backend"><span class="toc-section-number">4.6.2</span> Arranque del backend</a></li>
+<li><a href="#casos-de-ejemplo-curl" id="toc-casos-de-ejemplo-curl"><span class="toc-section-number">4.6.3</span> Casos de ejemplo (curl)</a></li>
+<li><a href="#restaurar-datos-semilla" id="toc-restaurar-datos-semilla"><span class="toc-section-number">4.6.4</span> Restaurar datos semilla</a></li>
+<li><a href="#variable-opcional-bank_core_root" id="toc-variable-opcional-bank_core_root"><span class="toc-section-number">4.6.5</span> Variable opcional
+<code>BANK_CORE_ROOT</code></a></li>
+<li><a href="#tests-automatizados-de-validación" id="toc-tests-automatizados-de-validación"><span class="toc-section-number">4.6.6</span> Tests automatizados de
+validación</a></li>
+</ul></li>
+</ul></li>
+<li><a href="#cobol-y-jcl-cómo-encajan-en-la-arquitectura" id="toc-cobol-y-jcl-cómo-encajan-en-la-arquitectura"><span class="toc-section-number">5</span> COBOL y JCL: cómo encajan en la
+arquitectura</a>
+<ul>
+<li><a href="#rol-del-jcl" id="toc-rol-del-jcl"><span class="toc-section-number">5.1</span> Rol del JCL</a></li>
+<li><a href="#rol-del-programa-cobol-bankbatch.cbl" id="toc-rol-del-programa-cobol-bankbatch.cbl"><span class="toc-section-number">5.2</span> Rol del programa COBOL
+(<code>BANKBATCH.cbl</code>)</a></li>
+<li><a href="#qué-hace-run-job.sh-como-sustituto-local" id="toc-qué-hace-run-job.sh-como-sustituto-local"><span class="toc-section-number">5.3</span> Qué hace <code>run-job.sh</code>
+como sustituto local</a></li>
+<li><a href="#bitácora-operacional" id="toc-bitácora-operacional"><span class="toc-section-number">5.4</span> Bitácora operacional</a></li>
+</ul></li>
+<li><a href="#persistencia-y-bases-de-datos" id="toc-persistencia-y-bases-de-datos"><span class="toc-section-number">6</span> Persistencia y bases de datos</a>
+<ul>
+<li><a href="#qué-está-donde" id="toc-qué-está-donde"><span class="toc-section-number">6.1</span> Qué está donde</a></li>
+<li><a href="#perfil-local-y-perfil-productivo" id="toc-perfil-local-y-perfil-productivo"><span class="toc-section-number">6.2</span> Perfil local y perfil
+productivo</a></li>
+<li><a href="#cuándo-usar-postgresql-recomendación-profesional" id="toc-cuándo-usar-postgresql-recomendación-profesional"><span class="toc-section-number">6.3</span> Cuándo usar PostgreSQL
+(recomendación profesional)</a></li>
+<li><a href="#docker" id="toc-docker"><span class="toc-section-number">6.4</span> Docker</a></li>
+<li><a href="#tabla-actual" id="toc-tabla-actual"><span class="toc-section-number">6.5</span> Tabla actual</a></li>
+<li><a href="#próximas-mejoras" id="toc-próximas-mejoras"><span class="toc-section-number">6.6</span> Próximas mejoras</a></li>
+</ul></li>
+</ul>
+</nav>
+<p><em>Compilación automática: 2026-05-04T15:13:22-06:00. La fuente
+editable está en los archivos <code>.md</code> bajo
+<code>docs/</code>.</em></p>
+<h1 data-number="1" id="índice-de-documentación-bank-core-project"><span class="header-section-number">1</span> Índice de documentación — Bank
+Core Project</h1>
+<p>Bienvenida al material de <strong>referencia</strong> del repo:
+visión del producto, cómo levantarlo y detalle del batch legacy.</p>
+<h2 data-number="1.1" id="empieza-aquí"><span class="header-section-number">1.1</span> Empieza aquí</h2>
+<table>
+<colgroup>
+<col style="width: 50%" />
+<col style="width: 50%" />
+</colgroup>
+<thead>
+<tr>
+<th>Documento</th>
+<th>Contenido</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong><a href="VISION_Y_ARQUITECTURA.md">VISION_Y_ARQUITECTURA.md</a></strong></td>
+<td>Qué hace el software (lectura <strong>no técnica</strong> y
+<strong>técnica</strong>), piezas del repo y roles de cada módulo.</td>
+</tr>
+<tr>
+<td><strong><a href="GUIA_DESPLIEGUE_DESARROLLADORES.md">GUIA_DESPLIEGUE_DESARROLLADORES.md</a></strong></td>
+<td>Instalación local, Docker Compose, variables de entorno, build de
+producción y problemas frecuentes.</td>
+</tr>
+</tbody>
+</table>
+<h2 data-number="1.2" id="profundizar-en-el-batch-y-los-datos"><span class="header-section-number">1.2</span> Profundizar en el batch y los
+datos</h2>
+<table>
+<colgroup>
+<col style="width: 50%" />
+<col style="width: 50%" />
+</colgroup>
+<thead>
+<tr>
+<th>Documento</th>
+<th>Contenido</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong><a href="FLUJO.md">FLUJO.md</a></strong></td>
+<td>Secuencia NestJS ↔︎ archivos ↔︎ COBOL, Docker, ejemplos
+<code>curl</code>, cierre diario.</td>
+</tr>
+<tr>
+<td><strong><a href="COBOL_Y_JCL.md">COBOL_Y_JCL.md</a></strong></td>
+<td>Relación entre <code>BANKBATCH.cbl</code> y
+<code>TRANJOB.jcl</code>.</td>
+</tr>
+<tr>
+<td><strong><a href="PERSISTENCIA.md">PERSISTENCIA.md</a></strong></td>
+<td>SQLite (<code>bank-core.sqlite</code>), archivos <code>.DAT</code>,
+opción Postgres.</td>
+</tr>
+</tbody>
+</table>
+<h2 data-number="1.3" id="versión-unificada-html-pdf"><span class="header-section-number">1.3</span> Versión unificada (HTML +
+PDF)</h2>
+<p>En <strong><code>docs/pdf/</code></strong> tienes copias compiladas
+del manual:</p>
+<table>
+<colgroup>
+<col style="width: 40%" />
+<col style="width: 59%" />
+</colgroup>
+<thead>
+<tr>
+<th>Archivo</th>
+<th>Descripción</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><a href="pdf/Bank-Core-Project-Documentacion.pdf">Bank-Core-Project-Documentacion.pdf</a></td>
+<td>Todo el contenido de las guías en un solo PDF.</td>
+</tr>
+<tr>
+<td><a href="pdf/Bank-Core-Project-Documentacion.html">Bank-Core-Project-Documentacion.html</a></td>
+<td>Misma unión en HTML (útil si imprimes desde el navegador).</td>
+</tr>
+</tbody>
+</table>
+<p>Para <strong>regenerar</strong> después de editar los
+<code>.md</code> (requiere <strong>pandoc</strong> y <strong>Google
+Chrome</strong>, <strong>Chromium</strong> o
+<strong>chromium-browser</strong> en PATH; opcional
+<code>CHROME_BIN</code>):</p>
+<div class="sourceCode" id="cb1"><pre class="sourceCode bash"><code class="sourceCode bash"><span id="cb1-1"><a href="#cb1-1" aria-hidden="true" tabindex="-1"></a><span class="fu">bash</span> scripts/build-docs-pdf.sh</span></code></pre></div>
+<p>Desde la raíz del repo también puedes usar
+<code>npm run docs:pdf</code>. Detalle en <a href="pdf/README.md">pdf/README.md</a>.</p>
+<h2 data-number="1.4" id="readme-raíz"><span class="header-section-number">1.4</span> README raíz</h2>
+<p>La entrada rápida al repo (comandos <code>npm run dev</code>, tabla
+resumida de API) sigue en <strong><a href="../README.md">README.md</a></strong>.</p>
+<div class="page-break">
+
+</div>
+<h1 data-number="2" id="visión-del-software-y-arquitectura"><span class="header-section-number">2</span> Visión del software y
+arquitectura</h1>
+<p>Este documento resume <strong>qué problema ilustra el
+proyecto</strong>, <strong>qué piezas lo componen</strong> y
+<strong>cómo encajan</strong>, en dos niveles: lectura <strong>no
+técnica</strong> y <strong>técnica</strong>. Para el detalle del flujo
+batch paso a paso, véase también <a href="FLUJO.md">FLUJO.md</a>.</p>
+<hr />
+<h2 data-number="2.1" id="enfoque-no-técnico"><span class="header-section-number">2.1</span> 1. Enfoque no técnico</h2>
+<h3 data-number="2.1.1" id="qué-es"><span class="header-section-number">2.1.1</span> ¿Qué es?</h3>
+<p>Es una <strong>demostración educativa</strong> de cómo un banco (o
+sistema financiero) puede combinar <strong>canales modernos</strong>
+(una aplicación web y una API) con <strong>procesos “clásicos”</strong>
+que históricamente viven en mainframes: programas que leen y escriben
+<strong>archivos de datos</strong> en lugar de hablar directamente con
+bases relacionales en cada movimiento.</p>
+<p>Piensa en una <strong>oficina híbrida</strong>: la ventanilla nueva
+habla con un servidor actual (NestJS), pero las <strong>reglas contables
+críticas</strong> siguen ejecutándose en un <strong>lote</strong>
+(<code>batch</code>) escrito en COBOL, igual que en muchos cores
+reales.</p>
+<h3 data-number="2.1.2" id="para-qué-sirve"><span class="header-section-number">2.1.2</span> ¿Para qué sirve?</h3>
+<ul>
+<li><strong>Aprender y mostrar en portafolio</strong> la integración
+entre mundos distintos (HTTP ↔︎ archivos ↔︎ COBOL).</li>
+<li><strong>Probar transferencias</strong> (débitos y créditos) sobre un
+maestro de cuentas simulado.</li>
+<li><strong>Dejar rastro</strong> de lo que pasó (historial y
+exportaciones) para analizar volumetría, errores o patrones (con matices
+de “demo”, no es un sistema AML/regulatorio real).</li>
+</ul>
+<h3 data-number="2.1.3" id="qué-puede-hacer-un-usuario-típico"><span class="header-section-number">2.1.3</span> ¿Qué puede hacer un usuario
+típico?</h3>
+<table>
+<colgroup>
+<col style="width: 38%" />
+<col style="width: 61%" />
+</colgroup>
+<thead>
+<tr>
+<th>Acción</th>
+<th>Idea simple</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Registrarse / iniciar sesión</td>
+<td>Acceso con correo y contraseña; la sesión va en cookies seguras
+gestionadas por Better Auth.</td>
+</tr>
+<tr>
+<td>Ver cuentas y saldos</td>
+<td>Refleja el archivo maestro que actualiza el programa COBOL.</td>
+</tr>
+<tr>
+<td>Hacer una transferencia</td>
+<td>La web pide el movimiento; el sistema lo manda al “batch”; el COBOL
+decide si es válido y actualiza saldos.</td>
+</tr>
+<tr>
+<td>Ver historial</td>
+<td>Lista de intentos y resultados guardados para consulta.</td>
+</tr>
+<tr>
+<td>Descargar CSV</td>
+<td>Exportar datos para Excel u otras herramientas.</td>
+</tr>
+<tr>
+<td>Subir un CSV</td>
+<td>Varias líneas de movimientos procesadas una tras otra con la misma
+lógica que una transferencia suelta.</td>
+</tr>
+<tr>
+<td>Ver gráficos</td>
+<td>Resúmenes sobre el historial (rechazos, volumen, actividad por día):
+útil como <strong>ejemplo</strong> de tablero de riesgo u
+operaciones.</td>
+</tr>
+<tr>
+<td>Cierre diario (demo)</td>
+<td>Genera un archivo-resumen del día para ilustrar cortes
+operativos.</td>
+</tr>
+</tbody>
+</table>
+<h3 data-number="2.1.4" id="limitaciones-importantes-honestidad-técnica"><span class="header-section-number">2.1.4</span> Limitaciones importantes
+(honestidad técnica)</h3>
+<ul>
+<li>No es un core bancario productivo: <strong>no cumple</strong>
+normativa, escalabilidad ni seguridad de un entorno real sin trabajo
+adicional.</li>
+<li>Los datos sensibles, HA, auditoría formal y modelos de fraude
+<strong>no</strong> están cubiertos como en producción.</li>
+</ul>
+<hr />
+<h2 data-number="2.2" id="enfoque-técnico"><span class="header-section-number">2.2</span> 2. Enfoque técnico</h2>
+<h3 data-number="2.2.1" id="stack-y-repositorio"><span class="header-section-number">2.2.1</span> 2.1 Stack y repositorio</h3>
+<table>
+<colgroup>
+<col style="width: 80%" />
+<col style="width: 19%" />
+</colgroup>
+<thead>
+<tr>
+<th>Carpeta / artefacto</th>
+<th>Rol</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>backend-nest/</code></td>
+<td>API <strong>NestJS</strong> (HTTP, validación, orquestación,
+persistencia auxiliar, auth).</td>
+</tr>
+<tr>
+<td><code>frontend/</code></td>
+<td><strong>SPA React + Vite + Tailwind</strong>: UI, proxy en
+desarrollo, cliente Better Auth.</td>
+</tr>
+<tr>
+<td><code>mainframe/</code></td>
+<td><strong>Datos y programa batch</strong>: <code>CUENTAS.DAT</code>,
+<code>TRANS.DAT</code>, <code>REPORTE.DAT</code>,
+<code>HISTORIAL.DAT</code>, <code>CIERRE_*.DAT</code>, fuente
+<code>BANKBATCH.cbl</code>, referencia <code>TRANJOB.jcl</code>.</td>
+</tr>
+<tr>
+<td><code>scripts/</code></td>
+<td><code>run-job.sh</code> — simula JOB (compilar/ejecutar COBOL);
+<code>dev-local.sh</code> — arranca API + Vite.</td>
+</tr>
+<tr>
+<td><code>data/</code></td>
+<td><strong><code>bank-core.sqlite</code></strong> — bitácora TypeORM
+(<code>transferencias</code>, etc.).
+<strong><code>auth.sqlite</code></strong> — usuarios/sesiones Better
+Auth (separado).</td>
+</tr>
+<tr>
+<td><code>docker/</code></td>
+<td>Imagen API (Node + GnuCOBOL + toolchain) y entrypoints para
+Compose.</td>
+</tr>
+</tbody>
+</table>
+<h3 data-number="2.2.2" id="flujo-principal-post-transfer"><span class="header-section-number">2.2.2</span> 2.2 Flujo principal
+(<code>POST /transfer</code>)</h3>
+<ol type="1">
+<li>Cliente autenticado llama al endpoint (guard global excepto rutas
+públicas de Better Auth y salvo tests).</li>
+<li><strong>DTO + ValidationPipe</strong> validan entrada.</li>
+<li><strong>TransferService</strong> escribe
+<code>mainframe/TRANS.DAT</code>, ejecuta
+<code>scripts/run-job.sh</code>.</li>
+<li>El script compila si hace falta y ejecuta <strong>GnuCOBOL</strong>
+contra <code>BANKBATCH.cbl</code>; lectura/escritura de
+<code>.DAT</code>.</li>
+<li>Nest lee <code>REPORTE.DAT</code>, mapea códigos a respuesta
+JSON.</li>
+<li>Se persiste la operación en <strong>SQLite negocio</strong> y append
+opcional a <strong><code>HISTORIAL.DAT</code></strong> (detalle en <a href="PERSISTENCIA.md">PERSISTENCIA.md</a>).</li>
+</ol>
+<h3 data-number="2.2.3" id="módulos-nestjs-mapa-mental"><span class="header-section-number">2.2.3</span> 2.3 Módulos NestJS (mapa
+mental)</h3>
+<table>
+<colgroup>
+<col style="width: 30%" />
+<col style="width: 69%" />
+</colgroup>
+<thead>
+<tr>
+<th>Módulo</th>
+<th>Responsabilidad</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>DatabaseModule</strong></td>
+<td>TypeORM + entidades (p. ej. <code>TransferenciaEntity</code>).</td>
+</tr>
+<tr>
+<td><strong>Better Auth (<code>AuthModule</code>)</strong></td>
+<td>Sesiones email/contraseña, rate limit, <code>trustedOrigins</code>;
+BD dedicada <code>auth.sqlite</code>.</td>
+</tr>
+<tr>
+<td><strong>TransferModule</strong></td>
+<td>Tubera principal batch + uso de <code>TransferService</code>.</td>
+</tr>
+<tr>
+<td><strong>CuentasModule</strong></td>
+<td>Lectura/parsing de <code>CUENTAS.DAT</code> → JSON.</td>
+</tr>
+<tr>
+<td><strong>HistorialModule</strong></td>
+<td>Consulta bitácora SQLite; filtros; sincronización hacia archivo si
+aplica.</td>
+</tr>
+<tr>
+<td><strong>ReportsModule</strong></td>
+<td>CSV UTF-8 BOM (<code>cuentas</code>, <code>historial</code>,
+<code>combinado</code>).</td>
+</tr>
+<tr>
+<td><strong>BatchModule</strong></td>
+<td><code>POST /batch/csv</code> — parse CSV, una llamada equivalente a
+transferencia por fila.</td>
+</tr>
+<tr>
+<td><strong>AnalyticsModule</strong></td>
+<td>Agregaciones sobre historial para la UI (demo analítica).</td>
+</tr>
+<tr>
+<td><strong>CierreModule</strong></td>
+<td>Generación/descarga de archivos de corte diario.</td>
+</tr>
+</tbody>
+</table>
+<h3 data-number="2.2.4" id="frontend"><span class="header-section-number">2.2.4</span> 2.4 Frontend</h3>
+<ul>
+<li><strong>Proxy Vite</strong>: <code>/api/auth</code> sin rewrite
+hacia el backend (Better Auth montado en <code>/api/auth</code>); resto
+<code>/api/*</code> → rutas Nest sin prefijo <code>/api</code>.</li>
+<li><strong><code>credentials: &#39;include&#39;</code></strong> en llamadas API
+para cookies de sesión.</li>
+<li>Componentes de tablero: transferencias, tablas, exportación, carga
+CSV, gráficos (<strong>Recharts</strong>), cierre.</li>
+</ul>
+<h3 data-number="2.2.5" id="datos-y-separación-de-concerns"><span class="header-section-number">2.2.5</span> 2.5 Datos y separación de
+concerns</h3>
+<ul>
+<li><strong>Ledger “legacy”</strong>: <code>CUENTAS.DAT</code> gobernado
+por COBOL.</li>
+<li><strong>Trazabilidad canal HTTP</strong>: SQLite
+<code>bank-core.sqlite</code> + opcional
+<code>HISTORIAL.DAT</code>.</li>
+<li><strong>Identidad</strong>: <code>auth.sqlite</code> — no mezclar
+con tablas de negocio.</li>
+</ul>
+<h3 data-number="2.2.6" id="seguridad-estado-demo-vs-producción"><span class="header-section-number">2.2.6</span> 2.6 Seguridad (estado demo vs
+producción)</h3>
+<p>En <strong>desarrollo</strong> el proyecto privilegia ergonomía
+(secretos por defecto, SQLite local). En <strong>producción</strong>
+deben definirse como mínimo:</p>
+<ul>
+<li><code>BETTER_AUTH_SECRET</code> (alta entropía, ≥32
+caracteres).</li>
+<li><code>BETTER_AUTH_URL</code> coherente con la URL pública HTTPS del
+API.</li>
+<li><code>FRONTEND_ORIGINS</code> acotado a los orígenes reales del
+SPA.</li>
+<li>HTTPS terminado en proxy; cookies <code>Secure</code> en entornos
+HTTPS.</li>
+</ul>
+<hr />
+<h2 data-number="2.3" id="lecturas-relacionadas"><span class="header-section-number">2.3</span> 3. Lecturas relacionadas</h2>
+<ul>
+<li><a href="README.md">README.md</a> — índice maestro de esta carpeta y
+enlaces al PDF/HTML unificado.</li>
+<li><a href="FLUJO.md">FLUJO.md</a> — secuencia batch, Docker,
+validación con <code>curl</code>.</li>
+<li><a href="COBOL_Y_JCL.md">COBOL_Y_JCL.md</a> — programa y JOB de
+referencia.</li>
+<li><a href="PERSISTENCIA.md">PERSISTENCIA.md</a> — SQLite vs archivos,
+Postgres opcional.</li>
+<li><a href="GUIA_DESPLIEGUE_DESARROLLADORES.md">GUIA_DESPLIEGUE_DESARROLLADORES.md</a>
+— cómo levantar y desplegar.</li>
+<li>Manual compilado: <a href="pdf/Bank-Core-Project-Documentacion.pdf">pdf/Bank-Core-Project-Documentacion.pdf</a>
+(regenerar con <code>npm run docs:pdf</code>).</li>
+</ul>
+<div class="page-break">
+
+</div>
+<h1 data-number="3" id="guía-para-desarrolladores-entorno-local-y-despliegue"><span class="header-section-number">3</span> Guía para desarrolladores:
+entorno local y despliegue</h1>
+<p>Objetivo: que cualquier desarrollador pueda
+<strong>instalar</strong>, <strong>ejecutar</strong> y
+<strong>publicar</strong> el proyecto con pasos claros y variables
+documentadas.</p>
+<hr />
+<h2 data-number="3.1" id="prerrequisitos"><span class="header-section-number">3.1</span> 1. Prerrequisitos</h2>
+<h3 data-number="3.1.1" id="local-fuera-de-docker"><span class="header-section-number">3.1.1</span> 1.1 Local (fuera de
+Docker)</h3>
+<table>
+<colgroup>
+<col style="width: 68%" />
+<col style="width: 31%" />
+</colgroup>
+<thead>
+<tr>
+<th>Requisito</th>
+<th>Uso</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Node.js 18+</strong> (recomendado 22 LTS)</td>
+<td>NestJS y Vite.</td>
+</tr>
+<tr>
+<td><strong>npm</strong></td>
+<td>Gestión de dependencias.</td>
+</tr>
+<tr>
+<td><strong>Bash</strong></td>
+<td>Scripts <code>run-job.sh</code>, <code>dev-local.sh</code>.</td>
+</tr>
+<tr>
+<td><strong>GnuCOBOL (<code>cobc</code>)</strong></td>
+<td>Compilar y ejecutar <code>BANKBATCH.cbl</code>.</td>
+</tr>
+<tr>
+<td><strong>Toolchain nativa</strong> (<code>python3</code>,
+<code>make</code>, <code>g++</code> en Linux)</td>
+<td>Compilar el addon <strong><code>better-sqlite3</code></strong>.</td>
+</tr>
+</tbody>
+</table>
+<h3 data-number="3.1.2" id="solo-docker"><span class="header-section-number">3.1.2</span> 1.2 Solo Docker</h3>
+<ul>
+<li><strong>Docker</strong> + <strong>Docker Compose</strong> v2.</li>
+<li>En la imagen del API ya vienen GnuCOBOL y la toolchain; no hace
+falta instalar <code>cobc</code> en el host.</li>
+</ul>
+<hr />
+<h2 data-number="3.2" id="obtener-el-código-e-instalar-dependencias"><span class="header-section-number">3.2</span> 2. Obtener el código e instalar
+dependencias</h2>
+<div class="sourceCode" id="cb2"><pre class="sourceCode bash"><code class="sourceCode bash"><span id="cb2-1"><a href="#cb2-1" aria-hidden="true" tabindex="-1"></a><span class="fu">git</span> clone <span class="op">&lt;</span>url-del-repo<span class="op">&gt;</span></span>
+<span id="cb2-2"><a href="#cb2-2" aria-hidden="true" tabindex="-1"></a><span class="bu">cd</span> bank-core-project</span></code></pre></div>
+<p>Instalar dependencias de backend y frontend (el
+<code>package.json</code> de la raíz solo agrupa scripts):</p>
+<div class="sourceCode" id="cb3"><pre class="sourceCode bash"><code class="sourceCode bash"><span id="cb3-1"><a href="#cb3-1" aria-hidden="true" tabindex="-1"></a><span class="ex">npm</span> run install:all</span></code></pre></div>
+<p>Equivalente manual:</p>
+<div class="sourceCode" id="cb4"><pre class="sourceCode bash"><code class="sourceCode bash"><span id="cb4-1"><a href="#cb4-1" aria-hidden="true" tabindex="-1"></a><span class="kw">(</span><span class="bu">cd</span> backend-nest <span class="kw">&amp;&amp;</span> <span class="ex">npm</span> install<span class="kw">)</span></span>
+<span id="cb4-2"><a href="#cb4-2" aria-hidden="true" tabindex="-1"></a><span class="kw">(</span><span class="bu">cd</span> frontend <span class="kw">&amp;&amp;</span> <span class="ex">npm</span> install<span class="kw">)</span></span></code></pre></div>
+<hr />
+<h2 data-number="3.3" id="primera-configuración-obligatoria-antes-de-usar-auth"><span class="header-section-number">3.3</span> 3. Primera configuración
+(obligatoria antes de usar auth)</h2>
+<p>Better Auth guarda usuarios en
+<strong><code>data/auth.sqlite</code></strong>. Crea el esquema una
+vez:</p>
+<div class="sourceCode" id="cb5"><pre class="sourceCode bash"><code class="sourceCode bash"><span id="cb5-1"><a href="#cb5-1" aria-hidden="true" tabindex="-1"></a><span class="bu">cd</span> backend-nest</span>
+<span id="cb5-2"><a href="#cb5-2" aria-hidden="true" tabindex="-1"></a><span class="ex">npm</span> run auth:migrate</span></code></pre></div>
+<p>Si necesitas <strong>eliminar un usuario</strong> para reutilizar un
+correo:</p>
+<div class="sourceCode" id="cb6"><pre class="sourceCode bash"><code class="sourceCode bash"><span id="cb6-1"><a href="#cb6-1" aria-hidden="true" tabindex="-1"></a><span class="bu">cd</span> backend-nest</span>
+<span id="cb6-2"><a href="#cb6-2" aria-hidden="true" tabindex="-1"></a><span class="ex">npm</span> run auth:delete-user <span class="at">--</span> correo@ejemplo.com</span>
+<span id="cb6-3"><a href="#cb6-3" aria-hidden="true" tabindex="-1"></a><span class="co"># o vaciar toda la auth en desarrollo:</span></span>
+<span id="cb6-4"><a href="#cb6-4" aria-hidden="true" tabindex="-1"></a><span class="ex">npm</span> run auth:delete-user <span class="at">--</span> <span class="at">--all</span></span></code></pre></div>
+<hr />
+<h2 data-number="3.4" id="ejecutar-en-local-sin-docker"><span class="header-section-number">3.4</span> 4. Ejecutar en local (sin
+Docker)</h2>
+<h3 data-number="3.4.1" id="una-terminal-recomendado"><span class="header-section-number">3.4.1</span> 4.1 Una terminal
+(recomendado)</h3>
+<p>Desde la <strong>raíz del repo</strong>:</p>
+<div class="sourceCode" id="cb7"><pre class="sourceCode bash"><code class="sourceCode bash"><span id="cb7-1"><a href="#cb7-1" aria-hidden="true" tabindex="-1"></a><span class="ex">npm</span> run dev</span></code></pre></div>
+<p>Esto ejecuta <code>scripts/dev-local.sh</code>: levanta Nest en
+<strong>3000</strong>, espera el puerto y arranca Vite en
+<strong>5173</strong>. Al cerrar (Ctrl+C) intenta detener el proceso del
+API.</p>
+<h3 data-number="3.4.2" id="dos-terminales"><span class="header-section-number">3.4.2</span> 4.2 Dos terminales</h3>
+<div class="sourceCode" id="cb8"><pre class="sourceCode bash"><code class="sourceCode bash"><span id="cb8-1"><a href="#cb8-1" aria-hidden="true" tabindex="-1"></a><span class="co"># Terminal 1</span></span>
+<span id="cb8-2"><a href="#cb8-2" aria-hidden="true" tabindex="-1"></a><span class="bu">cd</span> backend-nest <span class="kw">&amp;&amp;</span> <span class="ex">npm</span> run start:dev</span>
+<span id="cb8-3"><a href="#cb8-3" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb8-4"><a href="#cb8-4" aria-hidden="true" tabindex="-1"></a><span class="co"># Terminal 2</span></span>
+<span id="cb8-5"><a href="#cb8-5" aria-hidden="true" tabindex="-1"></a><span class="bu">cd</span> frontend <span class="kw">&amp;&amp;</span> <span class="ex">npm</span> run dev</span></code></pre></div>
+<p><strong>Importante:</strong> si solo corres Vite sin el API en
+<code>:3000</code>, las peticiones al proxy fallarán
+(<code>ECONNREFUSED</code>).</p>
+<h3 data-number="3.4.3" id="urls"><span class="header-section-number">3.4.3</span> 4.3 URLs</h3>
+<ul>
+<li>UI: <code>http://localhost:5173</code></li>
+<li>API: <code>http://localhost:3000</code></li>
+</ul>
+<h3 data-number="3.4.4" id="variables-de-entorno-útiles-backend"><span class="header-section-number">3.4.4</span> 4.4 Variables de entorno
+útiles (backend)</h3>
+<p>Defínelas en el shell o en un <code>.env</code> cargado por Nest si
+lo configuráis (el proyecto puede leer <code>process.env</code>
+estándar).</p>
+<table>
+<colgroup>
+<col style="width: 43%" />
+<col style="width: 56%" />
+</colgroup>
+<thead>
+<tr>
+<th>Variable</th>
+<th>Descripción</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>PORT</code></td>
+<td>Puerto HTTP (default <strong>3000</strong>).</td>
+</tr>
+<tr>
+<td><code>BANK_CORE_ROOT</code></td>
+<td>Raíz del repo si el <code>cwd</code> del proceso no es
+<code>backend-nest/</code> (Docker usa <code>/workspace</code>).</td>
+</tr>
+<tr>
+<td><code>FRONTEND_ORIGINS</code></td>
+<td>Orígenes CORS separados por comas (default incluye
+<code>localhost:5173</code>).</td>
+</tr>
+<tr>
+<td><code>BETTER_AUTH_SECRET</code></td>
+<td>Secreto firmado sesiones (<strong>≥32 caracteres</strong>). En
+<code>NODE_ENV=production</code> es <strong>obligatorio</strong>.</td>
+</tr>
+<tr>
+<td><code>BETTER_AUTH_URL</code></td>
+<td>URL pública base del API (ej. <code>http://localhost:3000</code> en
+local).</td>
+</tr>
+<tr>
+<td><code>SQLITE_DB_PATH</code></td>
+<td>Ruta alternativa a <code>data/bank-core.sqlite</code>.</td>
+</tr>
+<tr>
+<td><code>E2E_NO_AUTH</code></td>
+<td><code>true</code> solo para tests e2e (desactiva guard global
+simulado).</td>
+</tr>
+</tbody>
+</table>
+<h3 data-number="3.4.5" id="frontend-en-desarrollo"><span class="header-section-number">3.4.5</span> 4.5 Frontend en
+desarrollo</h3>
+<p>No suele hacer falta <code>.env</code>: el proxy está en
+<code>frontend/vite.config.ts</code>.</p>
+<p>Opcional: <code>API_PROXY_TARGET</code> si el API no está en
+<code>http://localhost:3000</code> (por ejemplo otro host/puerto).</p>
+<p>Plantilla para <strong>build estático / preview</strong>: copiar
+<code>frontend/.env.example</code> → <code>frontend/.env</code> y
+ajustar <code>VITE_API_URL</code>.</p>
+<hr />
+<h2 data-number="3.5" id="docker-compose-desarrollo-con-hot-reload"><span class="header-section-number">3.5</span> 5. Docker Compose (desarrollo
+con hot reload)</h2>
+<p>Desde la raíz:</p>
+<div class="sourceCode" id="cb9"><pre class="sourceCode bash"><code class="sourceCode bash"><span id="cb9-1"><a href="#cb9-1" aria-hidden="true" tabindex="-1"></a><span class="ex">docker</span> compose up <span class="at">--build</span></span></code></pre></div>
+<ul>
+<li>Servicio <strong><code>api</code></strong>: <code>npm install</code>
++ <code>npm run start:dev</code>; monta <code>backend-nest/</code>,
+<code>mainframe/</code>, <code>scripts/</code>, <code>data/</code>.</li>
+<li>Servicio <strong><code>web</code></strong>: <code>npm install</code>
++ <code>vite dev --host 0.0.0.0</code>; variable
+<strong><code>API_PROXY_TARGET=http://api:3000</code></strong>.</li>
+</ul>
+<p>Volúmenes <code>*_node_modules</code> evitan pisar dependencias del
+contenedor.</p>
+<p>Entorno típico expuesto en <code>docker-compose.yml</code>:</p>
+<ul>
+<li><code>BANK_CORE_ROOT=/workspace</code></li>
+<li><code>BETTER_AUTH_URL=http://localhost:3000</code> (coherente con el
+navegador en el host)</li>
+</ul>
+<p>Tras el primer arranque, ejecutar migración de auth <strong>dentro
+del contenedor</strong> si hace falta:</p>
+<div class="sourceCode" id="cb10"><pre class="sourceCode bash"><code class="sourceCode bash"><span id="cb10-1"><a href="#cb10-1" aria-hidden="true" tabindex="-1"></a><span class="ex">docker</span> compose exec api bash <span class="at">-lc</span> <span class="st">&#39;cd /workspace/backend-nest &amp;&amp; npm run auth:migrate&#39;</span></span></code></pre></div>
+<hr />
+<h2 data-number="3.6" id="build-de-producción-orientación"><span class="header-section-number">3.6</span> 6. Build de producción
+(orientación)</h2>
+<p>Este repo está pensado como <strong>demo/portafolio</strong>. Un
+despliegue mínimo razonable:</p>
+<h3 data-number="3.6.1" id="backend"><span class="header-section-number">3.6.1</span> 6.1 Backend</h3>
+<div class="sourceCode" id="cb11"><pre class="sourceCode bash"><code class="sourceCode bash"><span id="cb11-1"><a href="#cb11-1" aria-hidden="true" tabindex="-1"></a><span class="bu">cd</span> backend-nest</span>
+<span id="cb11-2"><a href="#cb11-2" aria-hidden="true" tabindex="-1"></a><span class="ex">npm</span> ci</span>
+<span id="cb11-3"><a href="#cb11-3" aria-hidden="true" tabindex="-1"></a><span class="ex">npm</span> run build</span>
+<span id="cb11-4"><a href="#cb11-4" aria-hidden="true" tabindex="-1"></a><span class="ex">npm</span> run start:prod</span></code></pre></div>
+<p>Requisitos en el servidor: <strong>Node</strong>,
+<strong>GnuCOBOL</strong>, <strong>Bash</strong>, toolchain para
+<code>better-sqlite3</code> si compiláis en máquina (o usáis binarios
+prebuild compatibles).</p>
+<p>Variables <strong>imprescindibles</strong> en producción:</p>
+<ul>
+<li><code>NODE_ENV=production</code></li>
+<li><code>BETTER_AUTH_SECRET</code> (fuerte, rotación según
+política)</li>
+<li><code>BETTER_AUTH_URL</code> (URL HTTPS pública del API)</li>
+<li><code>FRONTEND_ORIGINS</code> (solo dominios del SPA)</li>
+</ul>
+<p>Persistencia: montar volumen o disco para
+<strong><code>data/</code></strong> (ambos SQLite) y
+<strong><code>mainframe/</code></strong> (<code>.DAT</code> y binarios
+compilados).</p>
+<h3 data-number="3.6.2" id="frontend-1"><span class="header-section-number">3.6.2</span> 6.2 Frontend</h3>
+<div class="sourceCode" id="cb12"><pre class="sourceCode bash"><code class="sourceCode bash"><span id="cb12-1"><a href="#cb12-1" aria-hidden="true" tabindex="-1"></a><span class="bu">cd</span> frontend</span>
+<span id="cb12-2"><a href="#cb12-2" aria-hidden="true" tabindex="-1"></a><span class="fu">cp</span> .env.example .env   <span class="co"># editar VITE_API_URL → URL base del API en producción</span></span>
+<span id="cb12-3"><a href="#cb12-3" aria-hidden="true" tabindex="-1"></a><span class="ex">npm</span> ci</span>
+<span id="cb12-4"><a href="#cb12-4" aria-hidden="true" tabindex="-1"></a><span class="ex">npm</span> run build</span></code></pre></div>
+<p>Servir <code>frontend/dist/</code> con nginx, S3+CloudFront, etc.</p>
+<p><strong>CORS y cookies:</strong> el SPA debe estar en un origen
+declarado en <code>FRONTEND_ORIGINS</code>; las peticiones deben usar
+<code>credentials: &#39;include&#39;</code> (ya en <code>src/lib/api.ts</code>).
+Si el front y el API están en <strong>dominios distintos</strong>,
+revisá políticas SameSite y la configuración del cliente Better Auth
+(puede requerir <code>baseURL</code> explícito hacia el API — consultad
+la documentación de Better Auth para SPA + API cross-site).</p>
+<h3 data-number="3.6.3" id="reverse-proxy"><span class="header-section-number">3.6.3</span> 6.3 Reverse proxy</h3>
+<p>Buenas prácticas: TLS en nginx/Caddy/Traefik, cabeceras de seguridad,
+límites de tamaño para uploads (<code>/batch/csv</code>), y timeouts
+acordes a la ejecución del batch COBOL.</p>
+<hr />
+<h2 data-number="3.7" id="checklist-rápido-antes-de-compartir-el-entorno"><span class="header-section-number">3.7</span> 7. Checklist rápido antes de
+compartir el entorno</h2>
+<ul class="task-list">
+<li><label><input type="checkbox"></input><code>npm run install:all</code> sin
+errores.</label></li>
+<li><label><input type="checkbox"></input><code>cobc --version</code> en local
+(o Docker construido correctamente).</label></li>
+<li><label><input type="checkbox"></input><code>npm run auth:migrate</code>
+ejecutado al menos una vez.</label></li>
+<li><label><input type="checkbox"></input><code>npm run dev</code> o Compose:
+UI abre y permite registro/login.</label></li>
+<li><label><input type="checkbox"></input>Una transferencia de prueba
+actualiza cuentas o devuelve error coherente.</label></li>
+</ul>
+<hr />
+<h2 data-number="3.8" id="manual-unificado-html-pdf"><span class="header-section-number">3.8</span> 8. Manual unificado (HTML /
+PDF)</h2>
+<p>Para empaquetar <strong>todos</strong> los <code>.md</code> de
+<code>docs/</code> en un solo archivo:</p>
+<div class="sourceCode" id="cb13"><pre class="sourceCode bash"><code class="sourceCode bash"><span id="cb13-1"><a href="#cb13-1" aria-hidden="true" tabindex="-1"></a><span class="ex">npm</span> run docs:pdf</span></code></pre></div>
+<p>(o <code>bash scripts/build-docs-pdf.sh</code>). Requiere
+<strong>Pandoc</strong> y <strong>Chrome</strong> o
+<strong>Chromium</strong> en PATH (variable opcional
+<code>CHROME_BIN</code>). Salida en <code>docs/pdf/</code> — véase <a href="pdf/README.md">pdf/README.md</a>.</p>
+<h2 data-number="3.9" id="documentación-adicional-en-el-repo"><span class="header-section-number">3.9</span> 9. Documentación adicional en
+el repo</h2>
+<table>
+<colgroup>
+<col style="width: 50%" />
+<col style="width: 50%" />
+</colgroup>
+<thead>
+<tr>
+<th>Documento</th>
+<th>Contenido</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><a href="../README.md">README.md</a></td>
+<td>Resumen, tabla de rutas API, requisitos.</td>
+</tr>
+<tr>
+<td><a href="README.md">docs/README.md</a></td>
+<td>Índice maestro de la carpeta <code>docs/</code>.</td>
+</tr>
+<tr>
+<td><a href="VISION_Y_ARQUITECTURA.md">VISION_Y_ARQUITECTURA.md</a></td>
+<td>Qué es el software (no técnico + técnico).</td>
+</tr>
+<tr>
+<td><a href="FLUJO.md">FLUJO.md</a></td>
+<td>Diagrama y pasos del batch.</td>
+</tr>
+<tr>
+<td><a href="COBOL_Y_JCL.md">COBOL_Y_JCL.md</a></td>
+<td>Programa y JOB.</td>
+</tr>
+<tr>
+<td><a href="PERSISTENCIA.md">PERSISTENCIA.md</a></td>
+<td>SQLite y archivos.</td>
+</tr>
+</tbody>
+</table>
+<hr />
+<h2 data-number="3.10" id="problemas-frecuentes"><span class="header-section-number">3.10</span> 10. Problemas frecuentes</h2>
+<table>
+<colgroup>
+<col style="width: 40%" />
+<col style="width: 59%" />
+</colgroup>
+<thead>
+<tr>
+<th>Síntoma</th>
+<th>Qué revisar</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>ECONNREFUSED</code> en el navegador</td>
+<td>Que Nest esté en marcha en el puerto esperado y que el proxy apunte
+bien (<code>API_PROXY_TARGET</code> en Docker).</td>
+</tr>
+<tr>
+<td>Error al compilar <code>better-sqlite3</code></td>
+<td>Toolchain C++ / usar Node compatible con los prebuilds o compilar en
+Docker.</td>
+</tr>
+<tr>
+<td>Login no mantiene sesión</td>
+<td>Mismo sitio/proxy, <code>credentials: &#39;include&#39;</code>,
+<code>FRONTEND_ORIGINS</code> y cookies bloqueadas por el
+navegador.</td>
+</tr>
+<tr>
+<td>Better Auth 500 en producción</td>
+<td><code>BETTER_AUTH_SECRET</code> y <code>BETTER_AUTH_URL</code>
+definidos y HTTPS coherente.</td>
+</tr>
+<tr>
+<td>Batch no corre</td>
+<td>Permisos de <code>scripts/run-job.sh</code>, presencia de
+<code>cobc</code>, rutas <code>BANK_CORE_ROOT</code>.</td>
+</tr>
+</tbody>
+</table>
+<div class="page-break">
+
+</div>
+<h1 data-number="4" id="flujo-del-core-bancario-híbrido"><span class="header-section-number">4</span> Flujo del «core bancario»
+híbrido</h1>
+<p>Este documento resume cómo circula la información entre NestJS y el
+lote COBOL, cómo se ejecuta localmente el flujo batch y cómo comprobar
+que los archivos operativos y la bitácora quedan sincronizados.</p>
+<h2 data-number="4.1" id="flujo-de-información"><span class="header-section-number">4.1</span> Flujo de información</h2>
+<ol type="1">
+<li><strong>Cliente HTTP</strong> envía <code>POST /transfer</code> al
+backend NestJS con <code>cuenta</code>, <code>tipo</code>
+(<code>DEBITO</code> | <code>CREDITO</code>) y <code>monto</code>.</li>
+<li><strong>Validación</strong>: <code>class-validator</code> garantiza
+reglas de negocio básicas antes de tocar el sistema legacy (monto
+positivo, tipo permitido, cuenta no vacía).</li>
+<li><strong>Puente de archivos</strong>: el servicio escribe una única
+línea en <code>mainframe/TRANS.DAT</code> con el formato
+<code>cuenta|tipo|monto</code> (dos decimales). Este archivo es el
+analog del dataset de entrada que en MVS referenciaría el DD
+<code>TRANS</code> del JCL.</li>
+<li><strong>Orquestación</strong>: se ejecuta
+<code>scripts/run-job.sh</code>, que modela un JOB:
+<ul>
+<li>paso de compilación condicional del programa COBOL
+(<code>BANKBATCH.cbl</code> →
+<code>mainframe/bin/BANKBATCH</code>);</li>
+<li>pausa con <code>sleep</code> para simular espera en cola;</li>
+<li>ejecución del binario con directorio de trabajo
+<code>mainframe/</code>, de modo que los
+<code>ASSIGN TO &quot;TRANS.DAT&quot;</code> resuelvan igual que en un entorno
+batch real.</li>
+</ul></li>
+<li><strong>Procesamiento legacy</strong>: <code>BANKBATCH</code> lee
+<code>CUENTAS.DAT</code>, valida existencia y fondos (en débitos),
+aplica la regla contable y reescribe <code>CUENTAS.DAT</code> solo si la
+operación es válida.</li>
+<li><strong>Resultado</strong>: se genera <code>REPORTE.DAT</code>
+(<code>cuenta|status|saldo_final</code>). NestJS lee ese archivo y
+traduce <code>status</code> y saldo a una respuesta JSON con
+<code>status</code>, <code>saldoActualizado</code> y
+<code>mensaje</code> legible.</li>
+<li><strong>Bitácora operacional</strong>: NestJS persiste cada intento
+en la tabla <code>transferencias</code> con marca de tiempo, datos
+solicitados y resultado (<code>OK</code>, errores COBOL o códigos como
+<code>BATCH_EXEC_ERROR</code>). Además hace <strong>append</strong> de
+la misma operación en <code>mainframe/HISTORIAL.DAT</code> (histórico en
+PS, acumulativo). El COBOL <strong>no</strong> toca la base de datos;
+separa el ledger legacy (<code>.DAT</code>) de la trazabilidad del canal
+HTTP. Detalle en <a href="PERSISTENCIA.md">PERSISTENCIA.md</a>.</li>
+</ol>
+<pre class="mermaid"><code>sequenceDiagram
+    participant C as Cliente
+    participant N as NestJS
+    participant F as Archivos .DAT
+    participant J as run-job.sh
+    participant B as BANKBATCH COBOL
+
+    C-&gt;&gt;N: POST /transfer
+    N-&gt;&gt;N: Validación DTO
+    N-&gt;&gt;F: escribe TRANS.DAT
+    N-&gt;&gt;J: exec script bash
+    J-&gt;&gt;B: compila si aplica + ejecuta
+    B-&gt;&gt;F: lee TRANS / CUENTAS
+    B-&gt;&gt;F: escribe CUENTAS / REPORTE
+    J--&gt;&gt;N: RC 0
+    N-&gt;&gt;F: lee REPORTE.DAT
+    N-&gt;&gt;N: INSERT bitácora + append HISTORIAL.DAT
+    N--&gt;&gt;C: JSON resultado</code></pre>
+<h2 data-number="4.2" id="corte-cierre-diario"><span class="header-section-number">4.2</span> Corte / cierre diario</h2>
+<ul>
+<li><strong><code>POST /cierre</code></strong> (body opcional
+<code>{ &quot;fecha&quot;: &quot;YYYY-MM-DD&quot; }</code>, por defecto el día
+<strong>UTC</strong> actual) genera
+<code>mainframe/CIERRE_YYYYMMDD.DAT</code>: resumen de movimientos de
+bitácora en ese día, totales por <code>resultadoBatch</code>, suma de
+saldos del maestro al instante y listado detallado. Útil para
+conciliación y archivo operativo tipo corte de fin de día (el rango
+horario es <strong>UTC</strong>; ajústalo en operación real si tu banco
+usa otra zona).</li>
+<li><strong><code>GET /cierre/archivo?fecha=YYYY-MM-DD</code></strong>
+descarga ese dataset si ya fue generado.</li>
+<li>En la UI, la sección <strong>“Corte / cierre diario”</strong> (panel
+de exportación) enlaza ambas acciones.</li>
+</ul>
+<h2 data-number="4.3" id="interfaz-web-frontend"><span class="header-section-number">4.3</span> Interfaz web
+(<code>frontend/</code>)</h2>
+<p>La aplicación React permite <strong>ver el maestro</strong>
+(<code>GET /cuentas</code>), <strong>lanzar transferencias</strong> y
+leer el resultado sin usar <code>curl</code>.</p>
+<ul>
+<li>En desarrollo, Vite proxifica <code>GET /api/cuentas</code>,
+<code>GET /api/historial</code> y <code>POST /api/transfer</code> hacia
+NestJS (véase <code>frontend/vite.config.ts</code> y la variable
+<code>API_PROXY_TARGET</code> para Docker).</li>
+<li>Para un build estático (<code>npm run build</code>) sirviendo solo
+los archivos <code>dist/</code>, define <code>VITE_API_URL</code>
+apuntando al backend (plantilla en
+<code>frontend/.env.example</code>).</li>
+<li>Tras cada intento de transferencia que llega al backend (éxito o
+error batch), el panel de historial puede refrescar
+<code>GET /historial</code> y la tabla de cuentas refleja cambios en
+<code>CUENTAS.DAT</code> cuando COBOL aplicó el movimiento.</li>
+</ul>
+<h2 data-number="4.4" id="docker-compose-desarrollo-con-recarga"><span class="header-section-number">4.4</span> Docker Compose (desarrollo con
+recarga)</h2>
+<p>En la raíz del repo, <code>docker-compose.yml</code> levanta:</p>
+<ul>
+<li><strong><code>api</code></strong>: imagen con Node +
+<strong>GnuCOBOL</strong> + Bash + toolchain (<code>python3</code>,
+<code>make</code>, <code>g++</code>) para compilar
+<code>better-sqlite3</code>; monta <code>backend-nest/</code>,
+<code>mainframe/</code>, <code>scripts/</code> y
+<strong><code>./data</code></strong> (persistencia de
+<code>bank-core.sqlite</code>). Ejecuta
+<code>docker/entrypoint-api.sh</code> (<code>npm install</code> +
+<code>npm run start:dev</code>). Los cambios en TypeScript o en
+<code>BANKBATCH.cbl</code> se ven al guardar: Nest recarga el proceso y
+el siguiente batch recompila COBOL si el <code>.cbl</code> cambió.</li>
+<li><strong><code>web</code></strong>: <code>node:bookworm-slim</code>
+con <code>frontend/</code> montado; ejecuta
+<code>docker/entrypoint-web.sh</code> (<code>npm install</code> +
+<code>vite dev</code>). Variable
+<strong><code>API_PROXY_TARGET=http://api:3000</code></strong> para que
+el proxy <code>/api</code> alcance el servicio por DNS interno.</li>
+</ul>
+<p>Volúmenes nombrados (<code>*_node_modules</code>) evitan que el
+<code>node_modules</code> vacío del host pise las dependencias
+instaladas dentro del contenedor. <strong>Cada arranque</strong> corre
+<code>npm install</code> para recoger cambios en
+<code>package.json</code> / lockfile (trade-off a favor de mantener el
+entorno coherente tras pulls).</p>
+<div class="sourceCode" id="cb15"><pre class="sourceCode bash"><code class="sourceCode bash"><span id="cb15-1"><a href="#cb15-1" aria-hidden="true" tabindex="-1"></a><span class="ex">docker</span> compose up <span class="at">--build</span></span></code></pre></div>
+<p>UI: <code>http://localhost:5173</code> · API:
+<code>http://localhost:3000</code>.</p>
+<p>Relación entre <strong>COBOL</strong> y <strong>JCL</strong>:
+<strong><a href="COBOL_Y_JCL.md">docs/COBOL_Y_JCL.md</a></strong>.</p>
+<h2 data-number="4.5" id="cómo-se-simula-el-mainframe"><span class="header-section-number">4.5</span> Cómo se simula el
+mainframe</h2>
+<p>En un IBM Z real, el <strong>JCL</strong>
+(<code>mainframe/TRANJOB.jcl</code>) describiría pasos
+<code>EXEC PGM=BANKBATCH</code> y los <strong>DD</strong> apuntarían a
+datasets catalogados. Aquí:</p>
+<ul>
+<li><strong>Hercules / MVS</strong> no es obligatorio para demostrar la
+integración: los datasets se representan como <strong>archivos
+secuenciales</strong> en <code>mainframe/</code>.</li>
+<li>El script <strong>reproduce la semántica del JOB</strong>:
+preparación, compilación del programa y ejecución con ficheros
+locales.</li>
+<li>El programa fuente COBOL es el mismo tipo de artefacto que subirías
+al mainframe; solo cambia el compilador (GnuCOBOL en Linux frente al
+compilador IBM en z/OS).</li>
+</ul>
+<p>Para acercarte a un entorno real, puedes trasladar
+<code>TRANJOB.jcl</code> a Hercules sustituyendo los nombres
+<code>DSN=</code> por tus datasets PS y compilando
+<code>BANKBATCH</code> en una <code>LOADLIB</code>.</p>
+<h2 data-number="4.6" id="cómo-validar-que-funciona"><span class="header-section-number">4.6</span> Cómo validar que funciona</h2>
+<h3 data-number="4.6.1" id="prerrequisitos-1"><span class="header-section-number">4.6.1</span> Prerrequisitos</h3>
+<ul>
+<li>Node.js y <code>npm</code> en <code>backend-nest/</code>.</li>
+<li><code>cobc</code> (GnuCOBOL) y <code>bash</code> disponibles en el
+PATH.</li>
+</ul>
+<h3 data-number="4.6.2" id="arranque-del-backend"><span class="header-section-number">4.6.2</span> Arranque del backend</h3>
+<div class="sourceCode" id="cb16"><pre class="sourceCode bash"><code class="sourceCode bash"><span id="cb16-1"><a href="#cb16-1" aria-hidden="true" tabindex="-1"></a><span class="bu">cd</span> backend-nest</span>
+<span id="cb16-2"><a href="#cb16-2" aria-hidden="true" tabindex="-1"></a><span class="ex">npm</span> install</span>
+<span id="cb16-3"><a href="#cb16-3" aria-hidden="true" tabindex="-1"></a><span class="ex">npm</span> run start:dev</span></code></pre></div>
+<h3 data-number="4.6.3" id="casos-de-ejemplo-curl"><span class="header-section-number">4.6.3</span> Casos de ejemplo (curl)</h3>
+<p><strong>Saldo suficiente (débito)</strong></p>
+<div class="sourceCode" id="cb17"><pre class="sourceCode bash"><code class="sourceCode bash"><span id="cb17-1"><a href="#cb17-1" aria-hidden="true" tabindex="-1"></a><span class="ex">curl</span> <span class="at">-s</span> <span class="at">-X</span> POST http://localhost:3000/transfer <span class="dt">\</span></span>
+<span id="cb17-2"><a href="#cb17-2" aria-hidden="true" tabindex="-1"></a>  <span class="at">-H</span> <span class="st">&#39;Content-Type: application/json&#39;</span> <span class="dt">\</span></span>
+<span id="cb17-3"><a href="#cb17-3" aria-hidden="true" tabindex="-1"></a>  <span class="at">-d</span> <span class="st">&#39;{&quot;cuenta&quot;:&quot;0012345678&quot;,&quot;tipo&quot;:&quot;DEBITO&quot;,&quot;monto&quot;:100}&#39;</span></span></code></pre></div>
+<p>Esperado: <code>status</code> <code>OK</code> y
+<code>saldoActualizado</code> coherente con el débito sobre
+<code>CUENTAS.DAT</code>.</p>
+<p><strong>Saldo insuficiente</strong></p>
+<div class="sourceCode" id="cb18"><pre class="sourceCode bash"><code class="sourceCode bash"><span id="cb18-1"><a href="#cb18-1" aria-hidden="true" tabindex="-1"></a><span class="ex">curl</span> <span class="at">-s</span> <span class="at">-X</span> POST http://localhost:3000/transfer <span class="dt">\</span></span>
+<span id="cb18-2"><a href="#cb18-2" aria-hidden="true" tabindex="-1"></a>  <span class="at">-H</span> <span class="st">&#39;Content-Type: application/json&#39;</span> <span class="dt">\</span></span>
+<span id="cb18-3"><a href="#cb18-3" aria-hidden="true" tabindex="-1"></a>  <span class="at">-d</span> <span class="st">&#39;{&quot;cuenta&quot;:&quot;0098765432&quot;,&quot;tipo&quot;:&quot;DEBITO&quot;,&quot;monto&quot;:500}&#39;</span></span></code></pre></div>
+<p>Esperado: <code>ERROR_INSUFICIENTE</code>, saldo igual al actual sin
+mutar el maestro.</p>
+<p><strong>Cuenta inexistente</strong></p>
+<div class="sourceCode" id="cb19"><pre class="sourceCode bash"><code class="sourceCode bash"><span id="cb19-1"><a href="#cb19-1" aria-hidden="true" tabindex="-1"></a><span class="ex">curl</span> <span class="at">-s</span> <span class="at">-X</span> POST http://localhost:3000/transfer <span class="dt">\</span></span>
+<span id="cb19-2"><a href="#cb19-2" aria-hidden="true" tabindex="-1"></a>  <span class="at">-H</span> <span class="st">&#39;Content-Type: application/json&#39;</span> <span class="dt">\</span></span>
+<span id="cb19-3"><a href="#cb19-3" aria-hidden="true" tabindex="-1"></a>  <span class="at">-d</span> <span class="st">&#39;{&quot;cuenta&quot;:&quot;9999999999&quot;,&quot;tipo&quot;:&quot;CREDITO&quot;,&quot;monto&quot;:10}&#39;</span></span></code></pre></div>
+<p>Esperado: <code>ERROR_NO_EXISTE</code>, saldo <code>0</code> en la
+respuesta numérica.</p>
+<h3 data-number="4.6.4" id="restaurar-datos-semilla"><span class="header-section-number">4.6.4</span> Restaurar datos semilla</h3>
+<p>Los tests manuales modifican <code>CUENTAS.DAT</code>. Para volver al
+estado inicial del repo, recupera la copia versionada
+(<code>git checkout -- mainframe/CUENTAS.DAT</code>) o conserva una
+copia local del fichero semilla.</p>
+<h3 data-number="4.6.5" id="variable-opcional-bank_core_root"><span class="header-section-number">4.6.5</span> Variable opcional
+<code>BANK_CORE_ROOT</code></h3>
+<p>Si ejecutas el backend con un <code>cwd</code> distinto de
+<code>backend-nest/</code>, exporta la ruta absoluta del repo:</p>
+<div class="sourceCode" id="cb20"><pre class="sourceCode bash"><code class="sourceCode bash"><span id="cb20-1"><a href="#cb20-1" aria-hidden="true" tabindex="-1"></a><span class="bu">export</span> <span class="va">BANK_CORE_ROOT</span><span class="op">=</span>/ruta/a/bank-core-project</span></code></pre></div>
+<h3 data-number="4.6.6" id="tests-automatizados-de-validación"><span class="header-section-number">4.6.6</span> Tests automatizados de
+validación</h3>
+<div class="sourceCode" id="cb21"><pre class="sourceCode bash"><code class="sourceCode bash"><span id="cb21-1"><a href="#cb21-1" aria-hidden="true" tabindex="-1"></a><span class="bu">cd</span> backend-nest</span>
+<span id="cb21-2"><a href="#cb21-2" aria-hidden="true" tabindex="-1"></a><span class="ex">npm</span> run test:e2e</span></code></pre></div>
+<p>Las pruebas e2e levantan un entorno temporal, copian los archivos
+<code>.DAT</code>, ejecutan transferencias reales contra el batch y
+verifican que <code>TRANS.DAT</code>, <code>REPORTE.DAT</code>,
+<code>CUENTAS.DAT</code> y la bitácora queden consistentes sin alterar
+los datos locales del desarrollador.</p>
+<div class="page-break">
+
+</div>
+<h1 data-number="5" id="cobol-y-jcl-cómo-encajan-en-la-arquitectura"><span class="header-section-number">5</span> COBOL y JCL: cómo encajan en la
+arquitectura</h1>
+<p>En un <strong>IBM z/OS</strong> real, el <strong>JCL</strong>
+(<em>Job Control Language</em>) es el “guión” que le dice al sistema
+operativo <strong>qué programa ejecutar</strong>, con <strong>qué
+parámetros</strong>, <strong>qué librerías de carga</strong> usar y
+<strong>qué ficheros (datasets)</strong> abrir en cada paso. El programa
+<strong>COBOL</strong> compilado es la “lógica de negocio” batch que
+corre dentro de ese trabajo.</p>
+<h2 data-number="5.1" id="rol-del-jcl"><span class="header-section-number">5.1</span> Rol del JCL</h2>
+<p>Un JOB típico declara:</p>
+<ol type="1">
+<li><strong>JOB</strong> — nombre del trabajo, clase,
+notificaciones.</li>
+<li><strong>EXEC PGM=…</strong> — programa a ejecutar (equivalente
+conceptual a <code>BANKBATCH</code> aquí).</li>
+<li><strong>DD</strong> (<em>Data Definition</em>) — <strong>asignación
+de ficheros</strong>: cada <code>DD</code> tiene un nombre lógico
+(<code>TRANS</code>, <code>CUENTAS</code>, <code>REPORT</code>) que el
+programa COBOL referencia, y el JCL lo enlaza a un dataset físico en
+disco o cinta.</li>
+</ol>
+<p>En este entorno local, el fichero <code>mainframe/TRANJOB.jcl</code>
+es una <strong>plantilla de referencia</strong>: muestra cómo se verían
+esos <code>DD</code> en MVS/Hercules. <strong>No se ejecuta literalmente
+en Linux</strong>; su semántica la cumple
+<code>scripts/run-job.sh</code> (preparar entorno, compilar si hace
+falta, lanzar el programa con ficheros correctos).</p>
+<h2 data-number="5.2" id="rol-del-programa-cobol-bankbatch.cbl"><span class="header-section-number">5.2</span> Rol del programa COBOL
+(<code>BANKBATCH.cbl</code>)</h2>
+<p>El fuente COBOL define:</p>
+<ul>
+<li><strong>Archivos lógicos</strong>
+(<code>SELECT … ASSIGN TO &quot;TRANS.DAT&quot;</code>) que corresponderían a los
+<code>DD</code> del JCL en mainframe.</li>
+<li><strong>Reglas de negocio</strong>: validar transacción, buscar
+cuenta en el maestro, aplicar débito/crédito, impedir saldos negativos,
+escribir salida.</li>
+</ul>
+<p>Es decir: <strong>JCL = orquestación y cableado de datos</strong>;
+<strong>COBOL = procesamiento</strong>. Ambos “se entienden” porque los
+<strong>nombres de ficheros y el orden de ejecución</strong> son
+coherentes: el job ejecuta el <code>PGM</code> que espera esos
+datasets.</p>
+<h2 data-number="5.3" id="qué-hace-run-job.sh-como-sustituto-local"><span class="header-section-number">5.3</span> Qué hace
+<code>run-job.sh</code> como sustituto local</h2>
+<ol type="1">
+<li>Simula pasos de JOB (mensajes tipo consola, espera breve).</li>
+<li>Compila <code>BANKBATCH.cbl</code> con <strong>GnuCOBOL</strong> si
+el fuente cambió (equivalente al paso de compilación/linkedit que harías
+en z/OS con otros herramientas).</li>
+<li>Ejecuta el binario con <code>cwd</code> en <code>mainframe/</code>
+para que <code>TRANS.DAT</code>, <code>CUENTAS.DAT</code> y
+<code>REPORTE.DAT</code> coincidan con los <code>ASSIGN TO</code> del
+programa.</li>
+</ol>
+<p>Si montás el mismo programa en <strong>Hercules</strong>, el JCL real
+dispararía el <code>EXEC PGM=BANKBATCH</code> y los <code>DD</code>
+apuntarían a tus datasets en lugar de los <code>.DAT</code> locales.</p>
+<h2 data-number="5.4" id="bitácora-operacional"><span class="header-section-number">5.4</span> Bitácora operacional</h2>
+<p>El COBOL <strong>no</strong> escribe la bitácora: una capa
+<strong>NestJS + TypeORM</strong> persiste cada intento después de
+invocar el batch y de interpretar <code>REPORTE.DAT</code>. Mantiene
+separados el <strong>ledger batch</strong> (<code>.DAT</code>) y la
+<strong>auditoría del API</strong> (consultable con
+<code>GET /historial</code>). Ver <a href="PERSISTENCIA.md">PERSISTENCIA.md</a>.</p>
+<div class="page-break">
+
+</div>
+<h1 data-number="6" id="persistencia-y-bases-de-datos"><span class="header-section-number">6</span> Persistencia y bases de
+datos</h1>
+<p>La plataforma combina <strong>ficheros planos tipo mainframe</strong>
+(<code>.DAT</code> procesados por COBOL) con una <strong>base relacional
+moderna</strong> para datos que conviene consultar, filtrar y conservar
+entre reinicios sin duplicar el rol del ledger legacy.</p>
+<h2 data-number="6.1" id="qué-está-donde"><span class="header-section-number">6.1</span> Qué está donde</h2>
+<table>
+<colgroup>
+<col style="width: 15%" />
+<col style="width: 21%" />
+<col style="width: 31%" />
+<col style="width: 31%" />
+</colgroup>
+<thead>
+<tr>
+<th>Almacén</th>
+<th>Contenido</th>
+<th>Quién escribe</th>
+<th>Persistencia</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>mainframe/CUENTAS.DAT</code></td>
+<td>Maestro de cuentas / saldos</td>
+<td>Programa COBOL (<code>BANKBATCH</code>)</td>
+<td>Archivo en disco (también en volumen Docker junto a
+<code>mainframe/</code>)</td>
+</tr>
+<tr>
+<td><code>mainframe/TRANS.DAT</code> / <code>REPORTE.DAT</code></td>
+<td>Entrada y salida de cada corrida batch</td>
+<td>NestJS + COBOL</td>
+<td>Por corrida</td>
+</tr>
+<tr>
+<td><code>data/bank-core.sqlite</code></td>
+<td>Bitácora de intentos de transferencia (auditoría)</td>
+<td>NestJS vía TypeORM</td>
+<td>Archivo local reemplazable por Postgres en despliegues
+compartidos</td>
+</tr>
+</tbody>
+</table>
+<p>El <strong>COBOL no accede a la base operacional</strong>: mantiene
+la separación <em>canal online → puente → batch legacy</em>. La base
+moderna guarda <strong>trazabilidad</strong> de lo que pidió el canal
+HTTP y qué respondió el batch (incluidos errores como
+<code>BATCH_EXEC_ERROR</code>).</p>
+<h2 data-number="6.2" id="perfil-local-y-perfil-productivo"><span class="header-section-number">6.2</span> Perfil local y perfil
+productivo</h2>
+<ul>
+<li>En local, un solo fichero (<code>bank-core.sqlite</code>) permite
+levantar el sistema sin servidor de base de datos adicional.</li>
+<li>En Docker Compose se monta <code>./data</code> para conservar la
+bitácora entre reinicios.</li>
+<li>Para un entorno compartido, la misma capa TypeORM puede evolucionar
+a PostgreSQL con migraciones versionadas.</li>
+</ul>
+<p>Ruta por defecto: <code>data/bank-core.sqlite</code> bajo la raíz del
+repo (<code>bank-core-project/data/</code>).<br />
+Override: variable de entorno <code>SQLITE_DB_PATH</code> (ruta absoluta
+recomendada).</p>
+<blockquote>
+<p>En este repositorio se usa <code>synchronize: true</code> para
+simplificar el arranque local. En un sistema real deberían usarse
+<strong>migraciones</strong> versionadas.</p>
+</blockquote>
+<h2 data-number="6.3" id="cuándo-usar-postgresql-recomendación-profesional"><span class="header-section-number">6.3</span> Cuándo usar PostgreSQL
+(recomendación profesional)</h2>
+<p>Para un entorno <strong>multiusuario</strong>, <strong>concurrencia
+alta</strong>, backups gestionados o despliegue en la nube,
+<strong>PostgreSQL</strong> es la opción habitual junto a NestJS:</p>
+<ul>
+<li>Tipos numéricos/decimales más estrictos para dinero (idealmente
+<code>NUMERIC</code>/<code>DECIMAL</code>, no <code>REAL</code>).</li>
+<li>Roles, réplicas, extensiones (p. ej. <code>uuid-ossp</code>), mejor
+aislamiento transaccional.</li>
+<li>Encaja con Docker (<code>postgres:16</code>) o servicios gestionados
+(RDS, Neon, etc.).</li>
+</ul>
+<p>La decisión recomendada para producción sería PostgreSQL, manteniendo
+el archivo local solo como perfil de desarrollo.</p>
+<h2 data-number="6.4" id="docker"><span class="header-section-number">6.4</span> Docker</h2>
+<p>El servicio <code>api</code> del <code>docker-compose.yml</code>
+monta <code>./data:/workspace/data</code> para que el fichero SQLite
+sobreviva reinicios del contenedor (mientras no borres el directorio en
+el host).</p>
+<p>La imagen incluye herramientas de compilación (<code>python3</code>,
+<code>make</code>, <code>g++</code>) necesarias para el paquete nativo
+<code>better-sqlite3</code>.</p>
+<h2 data-number="6.5" id="tabla-actual"><span class="header-section-number">6.5</span> Tabla actual</h2>
+<ul>
+<li><strong><code>transferencias</code></strong>: columnas
+<code>id</code> (UUID), <code>createdAt</code>,
+<code>cuentaSolicitada</code>, <code>tipo</code>, <code>monto</code>,
+<code>resultadoBatch</code>, <code>saldoReportado</code>.</li>
+</ul>
+<p>La API expone el contenido con
+<code>GET /historial?limite=…&amp;desde=YYYY-MM-DD&amp;hasta=YYYY-MM-DD</code>.</p>
+<h2 data-number="6.6" id="próximas-mejoras"><span class="header-section-number">6.6</span> Próximas mejoras</h2>
+<ol type="1">
+<li>Sustituir <code>synchronize</code> por <strong>migraciones
+TypeORM</strong> y documentar el flujo <code>migration:run</code>.</li>
+<li>Añadir un diagrama ER en <code>docs/</code> (PNG o Mermaid).</li>
+<li>Rama o apartado “Producción”: mismo código con
+<code>DATABASE_URL</code> → Postgres y perfil Docker
+<code>postgres</code>.</li>
+</ol>
+</body>
+</html>

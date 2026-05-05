@@ -5,6 +5,7 @@ export function AuthScreen() {
   const [mode, setMode] = useState<'login' | 'register'>('login')
   const [email, setEmail] = useState('')
   const [password, setPassword] = useState('')
+  const [passwordConfirm, setPasswordConfirm] = useState('')
   const [name, setName] = useState('')
   const [busy, setBusy] = useState(false)
   const [error, setError] = useState<string | null>(null)
@@ -12,6 +13,10 @@ export function AuthScreen() {
   async function handleSubmit(e: FormEvent) {
     e.preventDefault()
     setError(null)
+    if (mode === 'register' && password !== passwordConfirm) {
+      setError('Las contraseñas no coinciden.')
+      return
+    }
     setBusy(true)
     try {
       if (mode === 'login') {
@@ -93,6 +98,23 @@ export function AuthScreen() {
               className="mt-1 w-full rounded-lg border border-white/10 bg-black/30 px-3 py-2 text-sm text-white outline-none ring-emerald-500/40 focus:ring-2"
             />
           </div>
+          {mode === 'register' && (
+            <div>
+              <label htmlFor="auth-password-confirm" className="block text-xs font-medium text-slate-400">
+                Confirmar contraseña
+              </label>
+              <input
+                id="auth-password-confirm"
+                type="password"
+                autoComplete="new-password"
+                required
+                minLength={10}
+                value={passwordConfirm}
+                onChange={(ev) => setPasswordConfirm(ev.target.value)}
+                className="mt-1 w-full rounded-lg border border-white/10 bg-black/30 px-3 py-2 text-sm text-white outline-none ring-emerald-500/40 focus:ring-2"
+              />
+            </div>
+          )}
 
           {error && (
             <p className="rounded-lg border border-rose-500/30 bg-rose-950/40 px-3 py-2 text-sm text-rose-200">
@@ -119,6 +141,7 @@ export function AuthScreen() {
                 onClick={() => {
                   setMode('register')
                   setError(null)
+                  setPasswordConfirm('')
                 }}
               >
                 Registrarse
@@ -133,6 +156,7 @@ export function AuthScreen() {
                 onClick={() => {
                   setMode('login')
                   setError(null)
+                  setPasswordConfirm('')
                 }}
               >
                 Iniciar sesión

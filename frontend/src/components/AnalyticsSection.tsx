@@ -4,7 +4,6 @@ import {
   BarChart,
   CartesianGrid,
   Cell,
-  Legend,
   Pie,
   PieChart,
   ResponsiveContainer,
@@ -189,31 +188,49 @@ export function AnalyticsSection({ filters, refreshKey, onFiltersChange }: Analy
           </div>
 
           <div className="mt-10 grid gap-8 lg:grid-cols-2">
-            <div className="min-h-[280px]">
+            <div className="min-h-[300px]">
               <h3 className="mb-1 text-sm font-medium text-slate-300">Resultado de procesamiento</h3>
               <p className="mb-2 text-xs text-slate-500">Permite ver si el rechazo viene de fondos, cuentas inexistentes o errores técnicos.</p>
-              <ResponsiveContainer width="100%" height={260}>
-                <PieChart>
+              <ResponsiveContainer width="100%" height={220}>
+                <PieChart margin={{ top: 16, right: 12, bottom: 8, left: 12 }}>
                   <Pie
                     data={porResultadoPie ?? []}
                     dataKey="value"
                     nameKey="name"
                     cx="50%"
                     cy="50%"
-                    outerRadius={88}
-                    label={({ name, percent }) => `${name} ${((percent ?? 0) * 100).toFixed(0)}%`}
+                    innerRadius={0}
+                    outerRadius={78}
+                    paddingAngle={1}
+                    label={false}
                   >
                     {(porResultadoPie ?? []).map((_, i) => (
-                      <Cell key={String(i)} fill={PIE_COLORS[i % PIE_COLORS.length]} />
+                      <Cell key={String(i)} fill={PIE_COLORS[i % PIE_COLORS.length]} stroke="#0f172a" strokeWidth={1} />
                     ))}
                   </Pie>
                   <Tooltip
                     contentStyle={{ backgroundColor: '#0f172a', border: '1px solid #334155' }}
                     labelStyle={{ color: '#e2e8f0' }}
                   />
-                  <Legend />
                 </PieChart>
               </ResponsiveContainer>
+              {porResultadoPie && porResultadoPie.length > 0 && (
+                <ul className="mt-4 flex flex-wrap items-center justify-center gap-x-5 gap-y-2.5 px-1 text-left sm:justify-start">
+                  {porResultadoPie.map((entry, i) => (
+                    <li key={entry.name} className="flex min-w-0 max-w-full items-center gap-2 text-xs text-slate-300">
+                      <span
+                        className="h-2.5 w-2.5 shrink-0 rounded-full"
+                        style={{ backgroundColor: PIE_COLORS[i % PIE_COLORS.length] }}
+                        aria-hidden
+                      />
+                      <span className="break-words leading-snug">
+                        <span className="text-slate-200">{entry.name}</span>
+                        <span className="ml-1.5 tabular-nums text-slate-500">({entry.value})</span>
+                      </span>
+                    </li>
+                  ))}
+                </ul>
+              )}
             </div>
 
             <div className="min-h-[280px]">

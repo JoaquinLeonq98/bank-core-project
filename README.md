@@ -2,15 +2,17 @@
 
 Plataforma de referencia para un **core bancario híbrido**: un backend NestJS recibe operaciones, las entrega a un **batch COBOL** orquestado mediante un **script tipo JCL**, actualiza archivos planos tipo mainframe y conserva una bitácora consultable para auditoría operativa.
 
+**Para nuevos desarrolladores:** visión del producto (lenguaje no técnico + técnico) → **[docs/VISION_Y_ARQUITECTURA.md](docs/VISION_Y_ARQUITECTURA.md)** · instalación, variables y despliegue → **[docs/GUIA_DESPLIEGUE_DESARROLLADORES.md](docs/GUIA_DESPLIEGUE_DESARROLLADORES.md)** · **índice de toda la documentación** → **[docs/README.md](docs/README.md)** · manual unificado en PDF → **[docs/pdf/Bank-Core-Project-Documentacion.pdf](docs/pdf/Bank-Core-Project-Documentacion.pdf)**.
+
 ## Estructura
 
 - `backend-nest/` — API NestJS (`POST /transfer`, `GET /cuentas`, `GET /historial`).
 - `frontend/` — SPA React + Vite + Tailwind para probar el flujo desde el navegador.
-- `mainframe/` — `TRANS.DAT`, `CUENTAS.DAT`, `REPORTE.DAT`, `BANKBATCH.cbl`, `TRANJOB.jcl`.
+- `mainframe/` — `TRANS.DAT`, `CUENTAS.DAT`, `REPORTE.DAT`, `HISTORIAL.DAT` (append), `CIERRE_*.DAT` (cortes), `BANKBATCH.cbl`, `TRANJOB.jcl`.
 - `data/` — base operacional local `bank-core.sqlite` (bitácora; ignorada en git salvo `.gitkeep`).
 - `scripts/` — `run-job.sh` simula el JOB batch; `dev-local.sh` arranca API + Vite en local.
 - `docker/` — Dockerfile API + entrypoints usados por Compose.
-- `docs/` — flujo (`docs/FLUJO.md`), COBOL/JCL (`docs/COBOL_Y_JCL.md`), persistencia (`docs/PERSISTENCIA.md`).
+- `docs/` — **[README.md](docs/README.md)** (índice), **[VISION_Y_ARQUITECTURA.md](docs/VISION_Y_ARQUITECTURA.md)**, **[GUIA_DESPLIEGUE_DESARROLLADORES.md](docs/GUIA_DESPLIEGUE_DESARROLLADORES.md)**, **[FLUJO.md](docs/FLUJO.md)**, **[COBOL_Y_JCL.md](docs/COBOL_Y_JCL.md)**, **[PERSISTENCIA.md](docs/PERSISTENCIA.md)**; manual PDF/HTML en **[docs/pdf/](docs/pdf/)** (`npm run docs:pdf`).
 
 ## Inicio rápido
 
@@ -56,11 +58,13 @@ Detalle en [docs/FLUJO.md](docs/FLUJO.md#docker-compose-desarrollo-con-recarga).
 |--------|------|-------------|
 | GET | `/cuentas` | Lee y parsea `CUENTAS.DAT` (titular y saldo). |
 | GET | `/historial?limite=80&desde=YYYY-MM-DD&hasta=YYYY-MM-DD` | Bitácora operacional con filtros por fecha. |
+| POST | `/historial/sincronizar-archivo` | Reescribe `mainframe/HISTORIAL.DAT` con todos los registros de la bitácora SQLite. |
 | POST | `/transfer` | Escribe `TRANS.DAT`, ejecuta batch y devuelve `REPORTE.DAT` como JSON. |
 | — | `/api/auth/*` | Better Auth (registro, sesión por cookie HTTP-only). |
 | GET | `/reports/export/*.csv` | Exportación UTF-8 BOM (cuentas, historial, combinado). |
 | POST | `/batch/csv` | Carga CSV (`cuenta,tipo,monto`) procesada fila a fila por el mismo batch. |
-| GET | `/analytics/resumen?desde=YYYY-MM-DD&hasta=YYYY-MM-DD` | Indicadores de rechazo, volumen y concentración para control operativo. |
+| POST | `/cierre` | Body opcional `{ "fecha": "YYYY-MM-DD" }` — genera `mainframe/CIERRE_YYYYMMDD.DAT` (corte diario UTC). |
+| GET | `/cierre/archivo?fecha=YYYY-MM-DD` | Descarga el archivo de cierre generado. |
 
 CORS permite por defecto `http://localhost:5173`. Lista separada por comas en `FRONTEND_ORIGINS` si despliegas el front en otro host.
 

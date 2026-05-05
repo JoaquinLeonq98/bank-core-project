@@ -3,6 +3,7 @@ import { AuthModule as BetterAuthNestModule } from '@thallesp/nestjs-better-auth
 import { auth } from './auth';
 import { AnalyticsModule } from './analytics/analytics.module';
 import { BatchModule } from './batch/batch.module';
+import { CierreModule } from './cierre/cierre.module';
 import { CuentasModule } from './cuentas/cuentas.module';
 import { DatabaseModule } from './database/database.module';
 import { HistorialModule } from './historial/historial.module';
@@ -25,6 +26,7 @@ const disableAuthGuardForTests = process.env.E2E_NO_AUTH === 'true';
     ReportsModule,
     BatchModule,
     AnalyticsModule,
+    CierreModule,
   ],
 })
 export class AppModule {}

@@ -28,6 +28,17 @@ export function cuentasDatPath(): string {
   return join(mainframeDir(), 'CUENTAS.DAT');
 }
 
+/** Bitácora acumulativa en PS (una línea por operación; no sustituye TRANS.DAT). */
+export function historialFlatPath(): string {
+  return join(mainframeDir(), 'HISTORIAL.DAT');
+}
+
+/** Informe de corte diario en mainframe (nombre tipo dataset de cierre). */
+export function cierreFlatPath(fechaYmd: string): string {
+  const compact = fechaYmd.replaceAll('-', '');
+  return join(mainframeDir(), `CIERRE_${compact}.DAT`);
+}
+
 export function runJobScriptPath(): string {
   return join(resolveBankCoreRoot(), 'scripts', 'run-job.sh');
 }

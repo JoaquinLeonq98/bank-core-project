@@ -1,6 +1,7 @@
 import type {
   AnalyticsResumen,
   BatchCsvResponse,
+  CierreResponse,
   Cuenta,
   DateRangeFilters,
   HistorialLine,
@@ -80,6 +81,27 @@ function appendDateFilters(params: URLSearchParams, filters?: DateRangeFilters) 
   if (filters?.hasta) params.set('hasta', filters.hasta)
 }
 
+export async function postHistorialSincronizarArchivo(): Promise<{ lineas: number }> {
+  const res = await fetch(`${apiBase()}/historial/sincronizar-archivo`, {
+    method: 'POST',
+    headers: { 'Content-Type': 'application/json' },
+    credentials: 'include',
+  })
+  const text = await res.text()
+  let data: unknown
+  try {
+    data = JSON.parse(text)
+  } catch {
+    data = text
+  }
+  if (!res.ok) {
+    throw new Error(
+      nestErrorMessage(data) || `Sincronización de HISTORIAL.DAT fallida (${res.status})`,
+    )
+  }
+  return data as { lineas: number }
+}
+
 export async function fetchHistorial(
   limite = 80,
   filters?: DateRangeFilters,
@@ -148,4 +170,39 @@ export async function fetchAnalyticsResumen(
   } catch {
     throw new Error('Respuesta de analítica no es JSON válido')
   }
+}
+
+export async function postCierreGenerar(fecha?: string): Promise<CierreResponse> {
+  const res = await fetch(`${apiBase()}/cierre`, {
+    method: 'POST',
+    headers: { 'Content-Type': 'application/json' },
+    body: JSON.stringify(fecha ? { fecha } : {}),
+    credentials: 'include',
+  })
+  const text = await res.text()
+  let data: unknown
+  try {
+    data = JSON.parse(text)
+  } catch {
+    data = text
+  }
+  if (!res.ok) {
+    throw new Error(nestErrorMessage(data) || `Cierre rechazado (${res.status})`)
+  }
+  return data as CierreResponse
+}
+
+export async function downloadCierreArchivo(fecha: string, filename: string): Promise<void> {
+  const params = new URLSearchParams({ fecha })
+  const res = await fetch(`${apiBase()}/cierre/archivo?${params.toString()}`, fetchOpts)
+  if (!res.ok) {
+    throw new Error(`Descarga de cierre fallida (${res.status}). Genere primero el cierre.`)
+  }
+  const blob = await res.blob()
+  const url = URL.createObjectURL(blob)
+  const a = document.createElement('a')
+  a.href = url
+  a.download = filename
+  a.click()
+  URL.revokeObjectURL(url)
 }
